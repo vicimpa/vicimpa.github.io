@@ -2,6 +2,7 @@
 import json
 from hashlib import sha256
 from icons import icon, sprite
+from languages import Rendering
 from html import escape
 from pathlib import Path
 from xml.etree.ElementTree import Element, SubElement, ElementTree, register_namespace
@@ -12,7 +13,7 @@ PROJECTS = json.loads((ROOT / "site/projects.json").read_text())
 EXPERIENCE = json.loads((ROOT / "site/experience.json").read_text())
 FEATURED = 6
 VERSIONS = {name: sha256((ROOT / name).read_bytes()).hexdigest()[:10]
-            for name in ("style.css", "portfolio.js", "workshop.js")}
+            for name in ("style.css", "languages.js", "portfolio.js", "scene.js", "workshop.js")}
 
 TEXT = {
     "ru": {
@@ -23,7 +24,7 @@ TEXT = {
         "nav": ["Проекты", "Опыт", "Обо мне", "Контакты"],
         "stats": ["лет в разработке", "публичных репозиториев", "игрока в OpenBomber", "участников HellCord"],
         "numbers": ["13+", "180+", "32", "3 700+"],
-        "cv": "Скачать CV", "cat": "Погладить кота", "view": "Показать иллюстрацию", "exit": "Вернуться к резюме",
+        "cv": "Скачать CV", "cat": "Погладить кота",
         "night": "Ночной режим", "day": "Закат", "music": "Включить музыку", "mute": "Выключить музыку",
         "filters": ["Все", "Игры", "Графика", "Звук", "Приложения"], "category": "Категории проектов",
         "more": "Ещё 8 проектов", "less": "Свернуть", "earlier": "Опыт до 2022 года",
@@ -41,7 +42,7 @@ TEXT = {
         "nav": ["Projects", "Experience", "About me", "Contact"],
         "stats": ["years in development", "public repositories", "OpenBomber players", "HellCord members"],
         "numbers": ["13+", "180+", "32", "3,700+"],
-        "cv": "Download CV", "cat": "Pet the cat", "view": "View artwork", "exit": "Back to résumé",
+        "cv": "Download CV", "cat": "Pet the cat",
         "night": "Night mode", "day": "Sunset", "music": "Play music", "mute": "Mute music",
         "filters": ["All", "Games", "Graphics", "Audio", "Apps"], "category": "Project categories",
         "more": "8 more projects", "less": "Show less", "earlier": "Experience before 2022",
@@ -94,6 +95,7 @@ def head(lang, project=None):
         }])
     alternates = "".join(f'<link rel="alternate" hreflang="{language}" href="{BASE}{route(language, project)}">\n' for language in TEXT)
     structured = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("<", "\\u003c")
+    motion = f'<script defer src="/scene.js?v={VERSIONS["scene.js"]}"></script>' if not project else ""
     terrain = f'<script defer src="/workshop.js?v={VERSIONS["workshop.js"]}"></script>' if project and project["id"]=="kharos" else ""
     return f"""<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -121,8 +123,9 @@ def head(lang, project=None):
 {'<link rel="preload" href="/assets/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>' if lang == 'ru' else ''}
 <link rel="stylesheet" href="/style.css?v={VERSIONS['style.css']}">
 <script type="application/ld+json">{structured}</script>
+<script defer src="/languages.js?v={VERSIONS['languages.js']}"></script>
 <script defer src="/portfolio.js?v={VERSIONS['portfolio.js']}"></script>
-{terrain}"""
+{motion}{terrain}"""
 
 
 def header(lang, project):
@@ -166,7 +169,7 @@ def footer(lang):
 def scene(lang):
     t = TEXT[lang]
     return f"""<div class="scene">
-    <img class="dusk" src="/assets/dusk.webp" alt="" width="1962" height="801" fetchpriority="high">
+    <div class="dusk"><img src="/assets/dusk.webp" alt="" width="1962" height="801" fetchpriority="high"></div>
     <div class="night"></div><div class="stars" aria-hidden="true"></div>
     <button class="cat" hidden aria-label="{t['cat']}"></button>
   </div>"""
@@ -180,7 +183,6 @@ def controls(lang):
     return f"""<div class="controls" hidden>
       {button('music','music','mute',equalizer)}
       {button('theme','night','day',icon('moon') + icon('sun'))}
-      {button('expand','view','exit',icon('expand') + icon('shrink'))}
       <span class="audio-error" role="status" hidden>{t['empty']}</span>
     </div>"""
 
@@ -295,11 +297,8 @@ def project_page(lang,p):
 <dialog aria-label="{t['screen']}"><form method="dialog"><button class="glass" aria-label="{t['close']}">{icon('close')}</button></form><img alt=""></dialog>"""
 
 
-def save(lang, project=None):
-    url=route(lang,project)
-    target=ROOT/url.lstrip("/")/"index.html"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(f"""<!doctype html>
+def render(lang, project):
+    return Rendering(f"""<!doctype html>
 <html lang="{lang}">
 <head>
 {head(lang,project)}
@@ -313,10 +312,17 @@ def save(lang, project=None):
 </body>
 </html>
 """)
-    return BASE+url
 
-
-urls=[save(lang,p) for lang in TEXT for p in [None,*PROJECTS]]
+urls = []
+for project in [None, *PROJECTS]:
+    pages = {lang: render(lang, project) for lang in TEXT}
+    for lang, other in (("ru", "en"), ("en", "ru")):
+        url = route(lang, project)
+        target = ROOT/url.lstrip("/")/"index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(pages[lang].with_alternative(pages[other]))
+        urls.append(BASE+url)
+urls.sort(key=lambda url: url.startswith(BASE+"/en/"))
 namespace = "http://www.sitemaps.org/schemas/sitemap/0.9"
 register_namespace("", namespace)
 sitemap = Element(f"{{{namespace}}}urlset")

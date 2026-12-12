@@ -50,7 +50,7 @@ for path in sorted(expected):
     page.close()
     assert page.headings==1,path
     assert f'rel="canonical" href="{ORIGIN}{path}"' in source
-    json.loads(re.search(r'<script type="application/ld\+json">(.+?)</script>',source).group(1))
+    json.loads(re.search(r'<script type="application/ld\+json"[^>]*>(.+?)</script>',source).group(1))
     pages[path]=page
 for source,target,fragment in local_links:
     if target in pages:

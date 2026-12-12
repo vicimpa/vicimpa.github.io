@@ -1,17 +1,16 @@
-const english = document.documentElement.lang === "en";
-const terrainText = english ? {
+const labels = { en: {
   types: ["Swamp", "Sand", "Rock", "Mountains"],
   notes: ["Vehicles cannot cross this tile.", "Vehicles can pass, but you cannot build here.", "You can place your HQ here.", "Mountains are impassable."],
   plan: "PLAN", terrain: "TERRAIN",
   ready: seed => `Map ${seed} is ready. Find a rock tile.`,
   placed: (x, y) => `HQ placed · X ${x}, Y ${y}.`
-} : {
+}, ru: {
   types: ["Топь", "Песок", "Камень", "Горы"],
   notes: ["Техника сюда не пройдёт.", "Техника может проехать, строить нельзя.", "Здесь можно поставить штаб.", "Горы непроходимы."],
   plan: "ПЛАН", terrain: "РЕЛЬЕФ",
   ready: seed => `Карта ${seed} готова. Найди каменную клетку.`,
   placed: (x, y) => `Штаб установлен · X ${x}, Y ${y}.`
-};
+}};
 const canvas = document.getElementById("terrain");
 const context = canvas.getContext("2d");
 if (context) setupTerrain(canvas, context);
@@ -24,16 +23,29 @@ function setupTerrain(canvas, context) {
   const viewButton = document.getElementById("view");
   const status = document.getElementById("terrain-status");
   const land = [
-    { name: terrainText.types[0], top: "#80b0a0", side: "#4c766a", level: 0, note: terrainText.notes[0] },
-    { name: terrainText.types[1], top: "#f2bf72", side: "#ad7946", level: 1, note: terrainText.notes[1] },
-    { name: terrainText.types[2], top: "#b1c390", side: "#6d8056", level: 3, note: terrainText.notes[2] },
-    { name: terrainText.types[3], top: "#e7e2c7", side: "#a69e7f", level: 6, note: terrainText.notes[3] }
+    { top: "#80b0a0", side: "#4c766a", level: 0 },
+    { top: "#f2bf72", side: "#ad7946", level: 1 },
+    { top: "#b1c390", side: "#6d8056", level: 3 },
+    { top: "#e7e2c7", side: "#a69e7f", level: 6 }
   ];
   let cells;
   let faces;
   let selection = null;
   let base = null;
   let topDown = false;
+  let terrainText = labels[document.documentElement.lang];
+  let describe = null;
+
+  function report(message) {
+    describe = message;
+    status.textContent = describe(terrainText);
+  }
+
+  document.addEventListener("portfolio:language", () => {
+    terrainText = labels[document.documentElement.lang];
+    if (describe) status.textContent = describe(terrainText);
+    draw();
+  });
 
   function generate(seed) {
     function sample(x, y) {
@@ -142,7 +154,7 @@ function setupTerrain(canvas, context) {
     faces = getFaces();
     selection = null;
     base = null;
-    if (!initial) status.textContent = terrainText.ready(seed);
+    if (!initial) report(t => t.ready(seed));
     draw();
   }
 
@@ -150,9 +162,10 @@ function setupTerrain(canvas, context) {
     selection = cell;
     if (place && cell.kind === land[2]) {
       base = cell;
-      status.textContent = terrainText.placed(cell.x + 1, cell.y + 1);
+      report(t => t.placed(cell.x + 1, cell.y + 1));
     } else {
-      status.textContent = `${cell.kind.name}. ${cell.kind.note}`;
+      const index = land.indexOf(cell.kind);
+      report(t => t.types[index] + ". " + t.notes[index]);
     }
     draw();
   }

@@ -85,7 +85,6 @@
   const controls = $(".controls");
   const music = $("#music");
   const theme = $("#theme");
-  const expand = $("#expand");
   cat.hidden = controls.hidden = false;
   function state(button, on) {
     button.setAttribute("aria-pressed", String(on));
@@ -93,9 +92,19 @@
     button.title = label;
     button.setAttribute("aria-label", label);
   }
+  document.addEventListener("portfolio:language", () => {
+    for (const button of [music, theme]) state(button, button.getAttribute("aria-pressed") === "true");
+  });
   function changeTheme(night) {
     if (night) {
-      $(".night").style.backgroundImage = 'url("/assets/night.webp")';
+      const layer = $(".night");
+      if (!layer.querySelector("img")) {
+        const image = new Image();
+        image.alt = "";
+        image.addEventListener("load", () => layer.classList.add("ready"), { once:true });
+        layer.append(image);
+        image.src = "/assets/night.webp";
+      }
       for (const cover of all("[data-dark]")) {
         const image = new Image();
         image.className = "after-dark";
@@ -108,25 +117,13 @@
     }
     root.toggleAttribute("data-night", night);
     state(theme, night);
+    document.dispatchEvent(new Event("portfolio:scene"));
   }
   changeTheme(root.hasAttribute("data-night"));
   theme.addEventListener("click", () => {
     const night = !root.hasAttribute("data-night");
     changeTheme(night);
     try { localStorage.setItem("scene", night ? "night" : "dusk"); } catch {}
-  });
-  function cinematic(active) {
-    root.classList.toggle("cinema", active);
-    for (const item of all("header, footer, .skip, main > :not(.hero), .hero-copy")) item.inert = active;
-    state(expand, active);
-    expand.focus({preventScroll:true});
-  }
-  expand.addEventListener("click", () => cinematic(!root.classList.contains("cinema")));
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && root.classList.contains("cinema")) cinematic(false);
-  });
-  scene.addEventListener("dblclick", e => {
-    if (!cat.contains(e.target)) cinematic(!root.classList.contains("cinema"));
   });
   cat.addEventListener("click", () => {
     const love = document.createElement("i");
