@@ -1,0 +1,17 @@
+<figure class="scope">
+<div class="scope-head mono"><span><i></i> KHAROS / TEST FIELD</span><span>22 × 22</span></div>
+<div class="scope-viewport">
+<canvas id="terrain" width="760" height="460" aria-label="Kharos test field" aria-describedby="terrain-help"></canvas>
+<span class="reticle r1" aria-hidden="true">+</span><span class="reticle r2" aria-hidden="true">+</span><span class="reticle r3" aria-hidden="true">+</span><span class="reticle r4" aria-hidden="true">+</span>
+</div>
+<div class="scope-tools" id="scope-tools" hidden>
+<form id="seed-form"><label for="seed">Seed</label><input id="seed" type="number" inputmode="numeric" min="0" max="999999" required value="217"><button type="submit" aria-label="Apply seed">↵</button></form>
+<button type="button" id="new-seed">New map</button><button type="button" id="view" aria-pressed="false">Top view</button>
+</div>
+<figcaption>
+<ul class="legend"><li style="--chip:#80b0a0">Swamp</li><li style="--chip:#f2bf72">Sand</li><li style="--chip:#b1c390">Rock</li><li style="--chip:#e7e2c7">Mountains</li></ul>
+<p id="terrain-help" class="sr-only">Use arrow keys to select a tile. Enter or Space places your HQ on suitable terrain.</p>
+<p id="terrain-status" role="status">You can place your HQ on rock.</p>
+</figcaption>
+<noscript><p class="no-script">Enable JavaScript to interact with the terrain.</p></noscript>
+</figure>

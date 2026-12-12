@@ -1,32 +1,3 @@
-const projectButtons = [...document.querySelectorAll("[data-project]")];
-const projectPanels = projectButtons.map(button => document.getElementById(button.dataset.project));
-const narrowScreen = window.matchMedia("(max-width: 760px)");
-
-function selectProject(selectedButton) {
-  projectButtons.forEach((button, index) => {
-    const selected = button === selectedButton;
-    if (selected) button.setAttribute("aria-current", "true");
-    else button.removeAttribute("aria-current");
-    projectPanels[index].hidden = !selected;
-  });
-}
-
-selectProject(projectButtons[0]);
-document.documentElement.classList.add("js");
-projectButtons.forEach((button, index) => {
-  button.addEventListener("click", event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    selectProject(button);
-    if (narrowScreen.matches) {
-      const panel = projectPanels[index];
-      panel.tabIndex = -1;
-      panel.focus({ preventScroll: true });
-      panel.scrollIntoView({ block: "nearest" });
-    }
-  });
-});
-
 const english = document.documentElement.lang === "en";
 const terrainText = english ? {
   types: ["Swamp", "Sand", "Rock", "Mountains"],

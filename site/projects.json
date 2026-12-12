@@ -1,33 +1,163 @@
 [
   {
+    "id": "kharos",
+    "name": "Kharos",
+    "repository": "https://github.com/vicimpa/kharos",
+    "tags": [
+      "TypeScript",
+      "RTS",
+      "Multiplayer"
+    ],
+    "ru": {
+      "title": "Стратегия, где рельеф меняет тактику",
+      "description": "Сетевая стратегия в реальном времени. Карты, графику и звук генерирует код.",
+      "details": [
+        "В Kharos сначала приходится изучить местность. На каменном плато можно строить, а через песок нужно прокладывать маршруты поставок. Поставишь базу далеко от ресурсов — и заводы будут ждать сырьё.",
+        "Я связал генератор карт, симуляцию экономики и сетевую игру. Чтобы проверить, как рельеф влияет на выбор места, сделал небольшой полигон. Выбери участок камня и поставь штаб."
+      ]
+    },
+    "en": {
+      "title": "Terrain shapes the strategy",
+      "description": "A multiplayer RTS with procedurally generated maps, graphics and sound.",
+      "details": [
+        "Before you build, scout the map. Only rock can support a base, and the sand between plateaus shapes your supply routes. Build too far from the resources and the factories will run dry.",
+        "I connected the map generator, economy simulation and multiplayer systems. Try the small terrain study below. Pick a rock tile and place your HQ."
+      ]
+    },
+    "demo": "https://vicimpa.github.io/kharos/",
+    "image": "kharos.webp",
+    "image_width": 1152,
+    "image_height": 648,
+    "extra": "kharos-night.webp",
+    "group": "games"
+  },
+  {
     "id": "pixprite",
     "name": "Pixprite",
     "repository": "https://github.com/vicimpa/pixprite",
     "tags": [
-      "GAME RIG",
-      "TAURI",
+      "Tauri",
+      "TypeScript",
       "MCP"
     ],
     "ru": {
-      "title": "Редактор, который вырос из игрового рига",
-      "description": "Я хотел делать персонажей с игровым ригом и передавать их в движок в своём формате. Из этой задачи вырос Pixprite — редактор пиксель-арта и анимации для браузера и десктопа. Game rig уже работает. Дальше хочу добавить нодовый редактор для процедурных спрайтов.",
+      "title": "От пикселя до анимированного персонажа",
+      "description": "Редактор пиксель-арта для браузера и десктопа. Слои, покадровая анимация и скелет персонажа.",
       "details": [
-        "Изначальная задача редактора — создавать персонажей с игровым ригом и передавать их в собственный движок.",
-        "Десктопная версия на Tauri работает на macOS, Windows и Linux. Локальный MCP-сервер позволяет совместимым инструментам читать и редактировать документы."
+        "Я хотел рисовать персонажей, настраивать им скелет и передавать результат в свой движок. Так появился Pixprite со своим форматом файлов, слоями и покадровой анимацией.",
+        "В следующей версии я добавил графы для процедурной генерации спрайтов. Локальный MCP-сервер даёт внешним инструментам доступ к документу. Приложение на Tauri работает на macOS, Windows и Linux."
       ]
     },
     "en": {
-      "title": "Pixel art, animation and a game rig",
-      "description": "Pixprite grew out of a need to create characters with a game rig and pass them to my engine in a format I could control. It now runs in the browser and on desktop, with layers, animation frames, tilemaps and extensions.",
+      "title": "From a pixel to an animated character",
+      "description": "A pixel art editor for desktop and web, with layers, frame-by-frame animation and character rigging.",
       "details": [
-        "The game rig was the original reason for building the editor.",
-        "The Tauri desktop app supports macOS, Windows and Linux. A local MCP server lets compatible tools inspect and edit documents."
+        "I wanted to draw a character, rig it and send it straight into my game engine. Pixprite grew out of that workflow, with its own file format, layers and frame-by-frame animation.",
+        "The upcoming version adds node graphs for procedural sprite generation. A local MCP server gives external tools access to the document. The Tauri app runs on macOS, Windows and Linux."
       ]
     },
     "demo": "https://vicimpa.github.io/pixprite/",
     "image": "pixprite.png",
     "image_width": 1440,
-    "image_height": 960
+    "image_height": 960,
+    "extra": "pixprite-graph.webp",
+    "group": "graphics"
+  },
+  {
+    "id": "openbomber",
+    "name": "OpenBomber",
+    "repository": "https://github.com/vicimpa/openbomber",
+    "tags": [
+      "TypeScript",
+      "WebSocket",
+      "Discord"
+    ],
+    "ru": {
+      "title": "Одна арена на 32 игрока",
+      "description": "Браузерная аркада на собственном движке. До 32 игроков, боты и запуск прямо в Discord.",
+      "details": [
+        "Я написал игровой движок на TypeScript и сетевой протокол поверх WebSocket. Размер арены зависит от количества игроков, а свободные места могут занять боты.",
+        "В игру можно зайти по ссылке или через Discord Activities, создать комнату для друзей и играть с телефона, клавиатуры или геймпада."
+      ]
+    },
+    "en": {
+      "title": "One arena for 32 players",
+      "description": "A browser arcade game on my own engine. Up to 32 players, bots and a Discord Activity.",
+      "details": [
+        "I wrote the TypeScript game engine and a protocol over WebSocket. The arena scales with the number of players and bots can fill the empty slots.",
+        "Join from a link or launch the game inside Discord, create a private room and play on a touchscreen, keyboard or gamepad."
+      ]
+    },
+    "demo": "https://openbomber.ru/",
+    "image": "openbomber.webp",
+    "image_width": 1152,
+    "image_height": 648,
+    "extra": "openbomber-night.webp",
+    "group": "games"
+  },
+  {
+    "id": "citylabs",
+    "name": "City Labs",
+    "repository": "https://github.com/vicimpa/city-labs",
+    "tags": [
+      "3D",
+      "GLB",
+      "MCP"
+    ],
+    "ru": {
+      "title": "Город из дорог, зданий и правил",
+      "description": "Процедурный 3D-редактор городов. Можно менять рельеф, тянуть дороги и экспортировать сцену в GLB.",
+      "details": [
+        "Я собрал инструменты, которыми можно править город на уровне отдельных зданий и целых кварталов. Дороги соединяются мостами и тоннелями, а для зданий можно настроить материалы.",
+        "Генератором можно управлять через MCP и запускать его без интерфейса. Готовую сцену можно сохранить в GLB и открыть в другом 3D-редакторе."
+      ]
+    },
+    "en": {
+      "title": "A city built from roads, buildings and rules",
+      "description": "A procedural 3D city editor. Shape the terrain, draw roads and export a scene as GLB.",
+      "details": [
+        "I built tools for editing anything from an individual building to a whole block. Connect roads with bridges and tunnels, then customise building materials.",
+        "The generator also works headlessly and through MCP. Export the scene as GLB to continue in another 3D editor."
+      ]
+    },
+    "demo": "https://vicimpa.github.io/city-labs/",
+    "image": "citylabs.webp",
+    "image_width": 1152,
+    "image_height": 800,
+    "group": "graphics"
+  },
+  {
+    "id": "w-nodes",
+    "name": "WebAudio Nodes",
+    "repository": "https://github.com/vicimpa/w-nodes",
+    "tags": [
+      "Web Audio",
+      "AudioWorklet",
+      "MIDI"
+    ],
+    "ru": {
+      "title": "Модульный синтезатор в браузере",
+      "description": "Соединяешь генераторы, фильтры и секвенсоры проводами. Формулы для своих нод можно писать прямо в редакторе.",
+      "details": [
+        "Expression разбирает формулу собственным парсером и компилирует её в AudioWorklet. Поддерживаются предыдущий сэмпл, входные сигналы и математические функции.",
+        "Есть MIDI-клавиатуры, сэмплер, запись, медиатека, автосохранение и файлы .wnodes. Блоки можно вкладывать друг в друга.",
+        "Проект построен на React, TypeScript и сигналах. Дизайн нод — по макету CUSTOMITY."
+      ]
+    },
+    "en": {
+      "title": "A modular synthesizer in the browser",
+      "description": "Wire up oscillators, filters and sequencers. Write custom formulas in the editor to build new nodes.",
+      "details": [
+        "Expression uses a custom parser to compile formulas into an AudioWorklet, with inputs, math functions and the previous output sample.",
+        "MIDI input, sampling, recording, a media library, autosave and .wnodes files support longer sessions. Blocks can contain other blocks.",
+        "Built with React, TypeScript and signals. The node design is based on a layout by CUSTOMITY."
+      ]
+    },
+    "demo": "https://vicimpa.github.io/w-nodes/",
+    "image": "wnodes.jpg",
+    "image_width": 1373,
+    "image_height": 792,
+    "group": "audio"
   },
   {
     "id": "yummywatch",
@@ -35,17 +165,16 @@
     "repository": "https://github.com/vicimpa/yummywatch",
     "download": "https://github.com/vicimpa/yummywatch/releases/latest",
     "tags": [
-      "TAURI",
-      "PREACT",
-      "RUST",
-      "DISCORD"
+      "Rust",
+      "Tauri",
+      "Preact"
     ],
-    "image": "yummywatch.png",
-    "image_width": 1440,
-    "image_height": 900,
+    "image": "yummywatch.webp",
+    "image_width": 1152,
+    "image_height": 720,
     "ru": {
-      "title": "Аниме под рукой",
-      "description": "Плеер аниме для macOS, Windows и Linux с каталогом YummyAnime, выбором озвучки и качества, коллекцией и сохранением прогресса. Discord показывает название аниме, серию и время просмотра.",
+      "title": "Плеер для macOS, Windows и Linux",
+      "description": "Десктопный плеер с каталогом аниме, выбором озвучки, сохранением прогресса и интеграцией с Discord.",
       "details": [
         "Каталог, поиск, расписание и коллекция собраны в одном приложении. Можно выбрать источник, озвучку и качество, менять скорость и продолжать с сохранённого места.",
         "Rich Presence передаёт в Discord обложку, серию и нативную полосу прогресса. Вне просмотра видно, где пользователь находится и что ищет. Отображение активности можно отключить в настройках.",
@@ -53,115 +182,15 @@
       ]
     },
     "en": {
-      "title": "Anime, close at hand",
-      "description": "An anime player for macOS, Windows and Linux with the YummyAnime catalog, voice and quality selection, a personal collection and saved playback progress. Discord shows the title, episode and viewing progress.",
+      "title": "A player for macOS, Windows and Linux",
+      "description": "A desktop anime player with a searchable catalogue, audio tracks, playback history and Discord integration.",
       "details": [
         "Browse the catalog, search, check the schedule and manage a collection in one app. Choose a source, voice track and quality, adjust playback speed and resume where you left off.",
         "Discord Rich Presence includes artwork, episode details and a native progress bar. Outside playback, it shows the current section and search query. Activity sharing can be turned off in settings.",
         "Built with Preact and TypeScript, with Tauri and Rust on desktop. Installers for macOS, Windows, Linux and Arch Linux are available in GitHub releases."
       ]
-    }
-  },
-  {
-    "id": "kharos",
-    "name": "Kharos",
-    "repository": "https://github.com/vicimpa/kharos",
-    "tags": [
-      "RTS",
-      "Procedural generation"
-    ],
-    "ru": {
-      "title": "Стратегия, где рельеф меняет тактику",
-      "description": "Многопользовательская браузерная RTS с процедурной картой, экономикой и логистикой. На каменном плато можно строить, а песок ограничивает движение техники. Графика и звук генерируются кодом.",
-      "details": [
-        "Рельеф, маршруты и ресурсы определяют, где расположить базу.",
-        "Карта на главной странице этого портфолио — самостоятельный этюд по мотивам Kharos."
-      ]
     },
-    "en": {
-      "title": "A strategy game shaped by its terrain",
-      "description": "A multiplayer browser RTS with a procedural map, economy and logistics. Rock plateaus provide building space, while sand affects vehicle movement. Graphics and sound are generated in code.",
-      "details": [
-        "Terrain, routes and resources shape the placement of a base.",
-        "The interactive map on this portfolio is a separate study inspired by Kharos."
-      ]
-    }
-  },
-  {
-    "id": "openbomber",
-    "name": "OpenBomber",
-    "repository": "https://github.com/vicimpa/openbomber",
-    "tags": [
-      "Multiplayer",
-      "Discord Activities"
-    ],
-    "ru": {
-      "title": "Свой Bomberman с мультиплеером",
-      "description": "OpenBomber — браузерная игра с бомбами, разрушаемыми стенами и усилениями. Можно зайти на общую арену или создать комнату для друзей.",
-      "details": [
-        "В актуальной версии есть общая арена до 32 игроков, боты, комнаты для друзей и запуск через Discord Activities.",
-        "Можно играть с клавиатуры, геймпада или телефона. Размер арены меняется вместе с количеством игроков."
-      ]
-    },
-    "en": {
-      "title": "Multiplayer Bomberman in the browser",
-      "description": "OpenBomber brings bombs, destructible walls and power-ups to a shared browser arena. Players can join public games or create rooms for friends.",
-      "details": [
-        "The current project supports arenas for up to 32 players, bots and Discord Activities.",
-        "Keyboard, gamepad and touch controls make the same game playable on different devices."
-      ]
-    },
-    "demo": "https://openbomber.ru/"
-  },
-  {
-    "id": "toolkit",
-    "name": "vicimpa-library",
-    "repository": "https://github.com/vicimpa/vicimpa-library",
-    "tags": [
-      "TYPESCRIPT",
-      "NPM"
-    ],
-    "ru": {
-      "title": "Библиотеки, которые забираю из проекта в проект",
-      "description": "В одном репозитории собираю самостоятельные TypeScript-пакеты. В glm лежит математика для графики, rsp связывает React-компоненты с сигналами, а keyboard читает кнопки и оси ввода для игрового цикла.",
-      "details": [
-        "Пакеты покрывают работу с бинарными данными, сериализацию, события, перетаскивание и наблюдение за DOM.",
-        "Монорепозиторий объединяет поддержку библиотек и их публикацию в npm."
-      ]
-    },
-    "en": {
-      "title": "Reusable TypeScript building blocks",
-      "description": "A monorepo for my TypeScript packages. The glm package handles graphics math, rsp connects React props to signals, and keyboard provides button states and input axes for game loops.",
-      "details": [
-        "Other packages cover binary data, serialization, events, drag interactions and observers.",
-        "The monorepo groups maintenance and npm publishing in one place."
-      ]
-    }
-  },
-  {
-    "id": "citylabs",
-    "name": "City Labs",
-    "repository": "https://github.com/hellcord/city-labs",
-    "tags": [
-      "Procedural generation",
-      "MCP"
-    ],
-    "ru": {
-      "title": "Город, собранный по правилам",
-      "description": "City Labs — генератор городов из HellCord. Я показывал проект в ролике про карту 9 × 9 км с тысячами зданий и управление генератором через MCP.",
-      "details": [
-        "В проекте пересекаются процедурная графика и инструменты управления сгенерированной сценой.",
-        "Репозиторий размещён в организации HellCord."
-      ]
-    },
-    "en": {
-      "title": "A city generated from rules",
-      "description": "City Labs is a procedural city generator from HellCord. I featured it in a video about a 9 × 9 km map with thousands of buildings and MCP control.",
-      "details": [
-        "This project connects procedural graphics with tools for controlling a generated scene.",
-        "The repository lives in the HellCord organization."
-      ]
-    }
+    "group": "apps"
   },
   {
     "id": "particles",
@@ -187,43 +216,47 @@
         "Transform Feedback updates particle data on the GPU.",
         "Separate initialization, simulation and rendering shaders handle the animation."
       ]
-    }
+    },
+    "demo": "https://vicimpa.github.io/webgl-logo-particle/",
+    "group": "graphics"
   },
   {
-    "id": "audio",
-    "name": "WebAudio Playground",
-    "repository": "https://github.com/vicimpa/webaudio-playground",
+    "id": "toolkit",
+    "name": "vicimpa-library",
+    "repository": "https://github.com/vicimpa/vicimpa-library",
     "tags": [
-      "Web Audio API"
+      "TypeScript",
+      "npm"
     ],
     "ru": {
-      "title": "Песочница для звука в браузере",
-      "description": "WebAudio Playground — небольшой проект для экспериментов с Web Audio API. На стыке двух моих занятий, разработки и работы со звуком.",
+      "title": "Библиотеки, которые забираю из проекта в проект",
+      "description": "В одном репозитории собираю самостоятельные TypeScript-пакеты. В glm лежит математика для графики, rsp связывает React-компоненты с сигналами, а keyboard читает кнопки и оси ввода для игрового цикла.",
       "details": [
-        "В репозитории собраны эксперименты с обработкой звука в браузере.",
-        "Более крупный проект в этом направлении — модульный синтезатор WebAudio Nodes."
+        "Пакеты покрывают работу с бинарными данными, сериализацию, события, перетаскивание и наблюдение за DOM.",
+        "Монорепозиторий объединяет поддержку библиотек и их публикацию в npm."
       ]
     },
     "en": {
-      "title": "A browser playground for sound",
-      "description": "A small project for experiments with the Web Audio API, combining my interest in programming with my background in sound engineering.",
+      "title": "Reusable TypeScript building blocks",
+      "description": "A monorepo for my TypeScript packages. The glm package handles graphics math, rsp connects React props to signals, and keyboard provides button states and input axes for game loops.",
       "details": [
-        "This repository explores working with audio in the browser.",
-        "For a larger node-based instrument, take a look at WebAudio Nodes."
+        "Other packages cover binary data, serialization, events, drag interactions and observers.",
+        "The monorepo groups maintenance and npm publishing in one place."
       ]
-    }
+    },
+    "group": "apps"
   },
   {
     "id": "hellcord",
     "name": "HellCord",
     "repository": "https://github.com/hellcord",
     "tags": [
-      "DISCORD",
-      "OPEN SOURCE"
+      "Discord",
+      "Open source"
     ],
     "ru": {
       "title": "IT-преисподняя без догм",
-      "description": "В 2021 году мы запустили открытое IT-сообщество в Discord. Сейчас я помогаю рассказывать о HellCord и делаю короткие видео о звуке, коде и проектах участников.",
+      "description": "В 2021 году я основал HellCord. Здесь разработчики показывают свои проекты, спорят об архитектуре и вместе пишут код. Я веду канал сообщества и снимаю короткие видео о разработке.",
       "details": [
         "У сообщества есть открытые репозитории с инструментами, играми и экспериментами участников.",
         "В Discord можно познакомиться с другими разработчиками и обсудить свою работу."
@@ -231,45 +264,14 @@
     },
     "en": {
       "title": "An open IT community",
-      "description": "We started HellCord in 2021 as an open Discord community. I help people discover it and make short videos about sound, code and projects built by its members.",
+      "description": "I founded HellCord in 2021. Developers share their projects, debate architecture and write code together. I run the community channel and make short videos about programming.",
       "details": [
         "Community projects include tools, games and experiments shared on GitHub.",
         "The Discord server is a place to meet other developers and discuss what you are building."
       ]
     },
-    "demo": "https://discord.gg/hellcord"
-  },
-  {
-    "id": "w-nodes",
-    "name": "WebAudio Nodes",
-    "repository": "https://github.com/vicimpa/w-nodes",
-    "tags": [
-      "Web Audio",
-      "AudioWorklet",
-      "MIDI"
-    ],
-    "ru": {
-      "title": "Модульный синтезатор из нод и проводов",
-      "description": "В WebAudio Nodes звук собирается из генераторов, фильтров, секвенсоров и сэмплеров. Управляющие сигналы обрабатываются с частотой аудио. Из группы нод можно сделать собственный блок с входами и выходами.",
-      "details": [
-        "Expression разбирает формулу собственным парсером и компилирует её в AudioWorklet. Поддерживаются предыдущий сэмпл, входные сигналы и математические функции.",
-        "Есть MIDI-клавиатуры, сэмплер, запись, медиатека, автосохранение и файлы .wnodes. Блоки можно вкладывать друг в друга.",
-        "Проект построен на React, TypeScript и сигналах. Дизайн нод — по макету CUSTOMITY."
-      ]
-    },
-    "en": {
-      "title": "A modular synthesizer made of nodes and cables",
-      "description": "WebAudio Nodes connects oscillators, filters, sequencers and samplers into a browser instrument. Control signals run at audio sample rate. Groups become reusable blocks with their own ports.",
-      "details": [
-        "Expression uses a custom parser to compile formulas into an AudioWorklet, with inputs, math functions and the previous output sample.",
-        "MIDI input, sampling, recording, a media library, autosave and .wnodes files support longer sessions. Blocks can contain other blocks.",
-        "Built with React, TypeScript and signals. The node design is based on a layout by CUSTOMITY."
-      ]
-    },
-    "demo": "https://vicimpa.github.io/w-nodes/",
-    "image": "wnodes.jpg",
-    "image_width": 1373,
-    "image_height": 792
+    "demo": "https://discord.gg/hellcord",
+    "group": "apps"
   },
   {
     "id": "new-tetris",
@@ -298,33 +300,34 @@
     },
     "image": "tetris.png",
     "image_width": 1096,
-    "image_height": 828
+    "image_height": 828,
+    "demo": "https://vicimpa.github.io/new-tetris/",
+    "group": "games"
   },
   {
-    "id": "chatroulette",
-    "name": "Chatroulette",
-    "repository": "https://github.com/vicimpa/chatroulette",
+    "id": "audio",
+    "name": "WebAudio Playground",
+    "repository": "https://github.com/vicimpa/webaudio-playground",
     "tags": [
-      "Desktop",
-      "Audio routing",
-      "Video"
+      "Web Audio API"
     ],
     "ru": {
-      "title": "Десктопный клиент для работы с видео и звуком",
-      "description": "Неофициальный клиент видеочата с поддержкой виртуальных камер и выбором аудиовыхода. Я собрал его для работы с обработанным видео и маршрутизацией звука в другие приложения.",
+      "title": "Песочница для звука в браузере",
+      "description": "WebAudio Playground — небольшой проект для экспериментов с Web Audio API. На стыке двух моих занятий, разработки и работы со звуком.",
       "details": [
-        "В репозитории есть команды сборки для Windows, Linux и macOS.",
-        "Интерфейс позволяет выбирать устройство вывода звука. Проект полезен как пример интеграции веб-приложения с десктопным окружением."
+        "В репозитории собраны эксперименты с обработкой звука в браузере.",
+        "Более крупный проект в этом направлении — модульный синтезатор WebAudio Nodes."
       ]
     },
     "en": {
-      "title": "A desktop client for video and audio workflows",
-      "description": "An unofficial video chat client with virtual-camera support and audio-output selection. I built it to work with processed video and route sound to other applications.",
+      "title": "A browser playground for sound",
+      "description": "A small project for experiments with the Web Audio API, combining my interest in programming with my background in sound engineering.",
       "details": [
-        "The repository includes build commands for Windows, Linux and macOS.",
-        "The interface allows selecting the audio output device. It explores integrating a web application with a desktop environment."
+        "This repository explores working with audio in the browser.",
+        "For a larger node-based instrument, take a look at WebAudio Nodes."
       ]
-    }
+    },
+    "group": "audio"
   },
   {
     "id": "graph-calc",
@@ -350,7 +353,35 @@
         "The project connects code editing with visual exploration of mathematical relationships."
       ]
     },
-    "demo": "https://vicimpa.github.io/graph-calc/"
+    "demo": "https://vicimpa.github.io/graph-calc/",
+    "group": "graphics"
+  },
+  {
+    "id": "chatroulette",
+    "name": "Chatroulette",
+    "repository": "https://github.com/vicimpa/chatroulette",
+    "tags": [
+      "Desktop",
+      "Audio routing",
+      "Video"
+    ],
+    "ru": {
+      "title": "Десктопный клиент для работы с видео и звуком",
+      "description": "Неофициальный клиент видеочата с поддержкой виртуальных камер и выбором аудиовыхода. Я собрал его для работы с обработанным видео и маршрутизацией звука в другие приложения.",
+      "details": [
+        "В репозитории есть команды сборки для Windows, Linux и macOS.",
+        "Интерфейс позволяет выбирать устройство вывода звука. Проект полезен как пример интеграции веб-приложения с десктопным окружением."
+      ]
+    },
+    "en": {
+      "title": "A desktop client for video and audio workflows",
+      "description": "An unofficial video chat client with virtual-camera support and audio-output selection. I built it to work with processed video and route sound to other applications.",
+      "details": [
+        "The repository includes build commands for Windows, Linux and macOS.",
+        "The interface allows selecting the audio output device. It explores integrating a web application with a desktop environment."
+      ]
+    },
+    "group": "apps"
   },
   {
     "id": "my-player",
@@ -376,6 +407,7 @@
         "An online demo shows the player interface."
       ]
     },
-    "demo": "https://vicimpa.github.io/my-player/"
+    "demo": "https://vicimpa.github.io/my-player/",
+    "group": "audio"
   }
 ]

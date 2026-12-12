@@ -1,0 +1,46 @@
+[
+  {
+    "years":"2025–2026", "name":"WebAR Studio", "role":"Frontend Engineer",
+    "ru":"Написал ECS-движок и браузерный редактор 3D- и AR-сцен. Собрал UI-кит, на котором работают редактор и личный кабинет.",
+    "en":"Built an ECS engine and a browser editor for 3D and AR scenes. Developed the UI kit shared by the editor and dashboard.",
+    "tags":"TypeScript · ECS · WebGL"
+  },
+  {
+    "years":"2025", "name":"Метасофт Про", "name_en":"Metasoft Pro", "role":"Fullstack Developer",
+    "ru":"Руководил веб-разработкой. Настраивал инфраструктуру и деплой, собирал прототипы, проводил собеседования и обучал новых разработчиков.",
+    "en":"Led web development, set up deployment infrastructure, prototyped new features, interviewed engineers and onboarded new hires.",
+    "tags":"Fullstack · DevOps · R&D"
+  },
+  {
+    "years":"2023–2024", "name":"GGSEL", "role":"Fullstack Developer",
+    "ru":"Создал общую панель управления Telegram-ботами и визуальный конструктор сценариев. Разработал игры для Telegram Mini Apps.",
+    "en":"Built a shared admin panel for Telegram bots. Teams could connect nodes into a graph and launch new bot flows. Also developed games for Telegram Mini Apps.",
+    "tags":"TypeScript · Telegram Mini Apps"
+  },
+  {
+    "years":"2022–2023", "name":"ДЕВС ВОЛТ", "name_en":"Devs Volt", "role":"Senior Frontend Developer",
+    "ru":"Спроектировал архитектуру клиента и UI-кит для строительного сервиса. В браузере можно было просматривать этапы строительства в 3D.",
+    "en":"Designed the client architecture and UI kit for a construction platform that visualised building stages in 3D in the browser.",
+    "tags":"WebGL · Three.js · PixiJS"
+  },
+  {
+    "years":"2021–2022", "name":"Иннополис", "name_en":"Innopolis", "role":"Software Engineer",
+    "ru":"Перерабатывал архитектуру и код информационной системы особой экономической зоны «Иннополис».",
+    "en":"Refactored the information system for the Innopolis Special Economic Zone."
+  },
+  {
+    "years":"2019–2021", "name":"Tech Innovations Ltd.", "role":"Fullstack TypeScript Developer",
+    "ru":"Разрабатывал видеоредактор для новостей, внутреннюю CRM и мобильное приложение на React Native.",
+    "en":"Developed a news video editor, an internal CRM and a React Native mobile application."
+  },
+  {
+    "years":"2016–2019", "name":"Axis Dev", "role":"Lead Web Developer",
+    "ru":"Руководил командой разработчиков и дизайнеров. Для сети фитнес-клубов мы сделали биллинг, личный кабинет и мобильное приложение.",
+    "en":"Led a team of developers and designers delivering billing, a member portal and a mobile app for a fitness chain."
+  },
+  {
+    "years":"2013–2016", "name":"WebCraft Studio", "role":"Fullstack Developer",
+    "ru":"Начал работать в веб-студии. Делал сайты на стороне клиента и сервера.",
+    "en":"Joined a web studio and built websites across the frontend and backend."
+  }
+]

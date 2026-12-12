@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#222824">
-<title>New Tetris — Тетрис с реактивным состоянием и частицами | PromiSe####</title>
+<meta name="theme-color" content="#0b0c16">
+<title>New Tetris — Тетрис с реактивным состоянием и частицами | Роман Аленичев</title>
 <meta name="description" content="Моя реализация Tetris с удержанием фигуры, комбо, очисткой линий и звуковыми эффектами. Поле и анимации рисуются через Canvas 2D.">
 <meta name="author" content="Роман Аленичев / PromiSe####">
 <link rel="canonical" href="https://vicimpa.github.io/projects/new-tetris/">
@@ -11,39 +12,58 @@
 <link rel="alternate" hreflang="en" href="https://vicimpa.github.io/en/projects/new-tetris/">
 <link rel="alternate" hreflang="x-default" href="https://vicimpa.github.io/projects/new-tetris/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="New Tetris — Тетрис с реактивным состоянием и частицами | PromiSe####">
+<meta property="og:title" content="New Tetris — Тетрис с реактивным состоянием и частицами | Роман Аленичев">
 <meta property="og:description" content="Моя реализация Tetris с удержанием фигуры, комбо, очисткой линий и звуковыми эффектами. Поле и анимации рисуются через Canvas 2D.">
 <meta property="og:url" content="https://vicimpa.github.io/projects/new-tetris/">
-<meta property="og:site_name" content="PromiSe#### / Цех">
+<meta property="og:site_name" content="vicimpa / Портфолио">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:image" content="https://vicimpa.github.io/assets/tetris.png">
 <meta property="og:image:alt" content="New Tetris">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="New Tetris — Тетрис с реактивным состоянием и частицами | PromiSe####">
+<meta name="twitter:title" content="New Tetris — Тетрис с реактивным состоянием и частицами | Роман Аленичев">
 <meta name="twitter:description" content="Моя реализация Tetris с удержанием фигуры, комбо, очисткой линий и звуковыми эффектами. Поле и анимации рисуются через Canvas 2D.">
 <meta name="twitter:image" content="https://vicimpa.github.io/assets/tetris.png">
-<link rel="icon" href="/assets/avatar.png" type="image/png">
-<link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://vicimpa.github.io/#person", "name": "Роман Аленичев", "alternateName": ["PromiSe####", "vicimpa"], "url": "https://vicimpa.github.io/", "image": "https://vicimpa.github.io/assets/avatar.png", "jobTitle": "Senior Fullstack TypeScript Developer", "sameAs": ["https://github.com/vicimpa", "https://career.habr.com/vic_dev", "https://t.me/vic_dev"], "knowsAbout": ["TypeScript", "WebGL", "Web Audio", "Bun", "React", "SvelteKit"]}, {"@type": "WebSite", "@id": "https://vicimpa.github.io/#website", "url": "https://vicimpa.github.io/", "name": "PromiSe#### / Цех", "inLanguage": ["ru", "en"]}, {"@type": "WebPage", "@id": "https://vicimpa.github.io/projects/new-tetris/#page", "url": "https://vicimpa.github.io/projects/new-tetris/", "name": "New Tetris — Тетрис с реактивным состоянием и частицами | PromiSe####", "description": "Моя реализация Tetris с удержанием фигуры, комбо, очисткой линий и звуковыми эффектами. Поле и анимации рисуются через Canvas 2D.", "inLanguage": "ru", "isPartOf": {"@id": "https://vicimpa.github.io/#website"}, "about": {"@id": "https://vicimpa.github.io/#person"}, "mainEntity": {"@id": "https://vicimpa.github.io/projects/new-tetris/#project"}}, {"@type": "CreativeWork", "@id": "https://vicimpa.github.io/projects/new-tetris/#project", "name": "New Tetris", "description": "Моя реализация Tetris с удержанием фигуры, комбо, очисткой линий и звуковыми эффектами. Поле и анимации рисуются через Canvas 2D.", "url": "https://vicimpa.github.io/projects/new-tetris/", "inLanguage": "ru", "sameAs": "https://github.com/vicimpa/new-tetris"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Цех", "item": "https://vicimpa.github.io/"}, {"@type": "ListItem", "position": 2, "name": "New Tetris", "item": "https://vicimpa.github.io/projects/new-tetris/"}]}]}</script>
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=26">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://vicimpa.github.io/#person", "name": "Роман Аленичев", "alternateName": ["PromiSe####", "vicimpa"], "url": "https://vicimpa.github.io/", "image": "https://vicimpa.github.io/assets/avatar.png", "jobTitle": "Senior Fullstack TypeScript Developer", "sameAs": ["https://github.com/vicimpa", "https://career.habr.com/vic_dev", "https://t.me/vic_dev"], "knowsAbout": ["TypeScript", "WebGL", "Web Audio", "Bun", "React", "SvelteKit"]}, {"@type": "WebSite", "@id": "https://vicimpa.github.io/#website", "url": "https://vicimpa.github.io/", "name": "vicimpa / Портфолио", "inLanguage": ["ru", "en"]}, {"@type": "WebPage", "@id": "https://vicimpa.github.io/projects/new-tetris/#page", "url": "https://vicimpa.github.io/projects/new-tetris/", "name": "New Tetris — Тетрис с реактивным состоянием и частицами | Роман Аленичев", "description": "Моя реализация Tetris с удержанием фигуры, комбо, очисткой линий и звуковыми эффектами. Поле и анимации рисуются через Canvas 2D.", "inLanguage": "ru", "isPartOf": {"@id": "https://vicimpa.github.io/#website"}, "about": {"@id": "https://vicimpa.github.io/#person"}, "mainEntity": {"@id": "https://vicimpa.github.io/projects/new-tetris/#project"}}, {"@type": "CreativeWork", "@id": "https://vicimpa.github.io/projects/new-tetris/#project", "name": "New Tetris", "description": "Моя реализация Tetris с удержанием фигуры, комбо, очисткой линий и звуковыми эффектами. Поле и анимации рисуются через Canvas 2D.", "url": "https://vicimpa.github.io/projects/new-tetris/", "inLanguage": "ru", "sameAs": "https://github.com/vicimpa/new-tetris"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Портфолио", "item": "https://vicimpa.github.io/"}, {"@type": "ListItem", "position": 2, "name": "New Tetris", "item": "https://vicimpa.github.io/projects/new-tetris/"}]}]}</script>
+<script defer src="/portfolio.js?v=26"></script>
+
 </head>
-<body><a class="skip" href="#content">К содержимому</a>
-<header class="top" id="top"><div class="frame bar">
-<a class="brand" href="/"><img src="/assets/avatar.png" alt="" width="32" height="32"> PromiSe####<span>/ ЦЕХ</span></a>
-<nav aria-label="Проекты"><a href="/#field">Полигон</a><a href="/#work">Верстак</a><a href="/#about">Автор</a></nav>
-<nav class="languages" aria-label="Язык сайта"><a href="/projects/new-tetris/" lang="ru" hreflang="ru" aria-current="page">RU</a><a href="/en/projects/new-tetris/" lang="en" hreflang="en">EN</a></nav>
-</div></header><main id="content"><article class="case-page frame">
-<a class="jump" href="/#work">← Все проекты</a>
-<p class="mono case-label">О проекте / New Tetris</p>
+<body class="detail">
+<a class="skip" href="#content">К содержимому</a>
+<header id="top"><div class="frame bar">
+  <a class="brand" href="/"><img width="40" height="40" src="/assets/mark.svg" alt=""><span>vicimpa<b>_</b></span></a>
+  <nav id="nav" aria-label="Меню"><a href="/#work">Проекты</a><a href="/#experience">Опыт</a><a href="/#about">Обо мне</a><a href="/#contact">Контакты</a></nav>
+  <div class="tools"><a class="github" href="https://github.com/vicimpa" aria-label="GitHub"><svg class="icon i-github" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .7A11.55 11.55 0 0 0 8.35 23.2c.58.1.79-.25.79-.56l-.02-2.15c-3.21.7-3.89-1.36-3.89-1.36-.53-1.34-1.29-1.69-1.29-1.69-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.03 1.77 2.71 1.26 3.37.97.1-.75.4-1.26.74-1.55-2.56-.29-5.26-1.28-5.26-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.06 0 0 .97-.31 3.18 1.18a11.07 11.07 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.62 1.6.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.44-2.7 5.41-5.28 5.7.42.36.79 1.06.79 2.14l-.01 3.17c0 .31.2.67.8.56A11.55 11.55 0 0 0 12 .7Z"/></svg></a>
+    <nav class="languages" aria-label="Язык"><a href="/projects/new-tetris/" lang="ru" hreflang="ru" aria-current="page">RU</a><span>/</span><a href="/en/projects/new-tetris/" lang="en" hreflang="en">EN</a></nav>
+    <button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav" hidden><svg class="icon i-menu" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 16h18"/></svg><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+  </div>
+</div></header>
+<main id="content">
+<article class="frame case">
+<a class="text-link" href="/#work"><svg class="icon i-back" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Все проекты</a>
 <h1>New Tetris<span>.</span></h1>
-<p class="case-subtitle">Тетрис с реактивным состоянием и частицами</p>
-<div class="case-grid"><div class="case-copy"><p>Моя реализация Tetris с удержанием фигуры, комбо, очисткой линий и звуковыми эффектами. Поле и анимации рисуются через Canvas 2D.</p><div class="tags"><span>Preact</span><span>Canvas 2D</span><span>TypeScript</span></div><div class="project-actions"><a class="inline" href="https://github.com/vicimpa/new-tetris">Исходный код ↗</a></div>
-<h2>Что внутри</h2><p>Состояние игры связано с интерфейсом через хуки и сигналы.</p><p>Эффекты частиц сопровождают исчезновение линий и другие действия. Проект использует Preact, TypeScript и Vite.</p>
-<nav class="related" aria-label="Ещё на верстаке"><h3>Ещё на верстаке</h3><a href="/projects/pixprite/">Pixprite →</a><a href="/projects/openbomber/">OpenBomber →</a></nav></div><figure class="project-shot"><img src="/assets/tetris.png" width="1096" height="828" alt="Скриншот проекта — New Tetris" loading="lazy"><figcaption>Скриншот проекта / New Tetris</figcaption></figure></div></article></main><footer class="contact" id="contact"><div class="frame">
-<div class="section-index mono"><span>04 / КОНТАКТЫ</span><a href="#top">НАВЕРХ ↑</a></div>
-<div class="contact-grid"><h2>На связи<span>.</span></h2><div class="contact-links">
-<a href="https://t.me/vic_dev">Telegram <span>Написать мне ↗</span></a>
-<a href="https://github.com/vicimpa">GitHub <span>Код и проекты ↗</span></a>
-<a href="https://career.habr.com/vic_dev">Хабр Карьера <span>Профиль ↗</span></a>
-<a href="https://discord.gg/hellcord">HellCord <span>Сообщество ↗</span></a></div></div>
-<div class="credits mono"><span>Роман Аленичев / PromiSe####</span><span>КОНЕЦ СМЕНЫ ■</span></div></div></footer></body></html>
+<div class="case-body">
+  <div><h2>Тетрис с реактивным состоянием и частицами</h2><ul class="tags"><li>Preact</li><li>Canvas 2D</li><li>TypeScript</li></ul><div class="links"><a class="launch" href="https://vicimpa.github.io/new-tetris/">Играть <svg class="icon i-external" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/vicimpa/new-tetris"><svg class="icon i-github" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .7A11.55 11.55 0 0 0 8.35 23.2c.58.1.79-.25.79-.56l-.02-2.15c-3.21.7-3.89-1.36-3.89-1.36-.53-1.34-1.29-1.69-1.29-1.69-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.03 1.77 2.71 1.26 3.37.97.1-.75.4-1.26.74-1.55-2.56-.29-5.26-1.28-5.26-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.06 0 0 .97-.31 3.18 1.18a11.07 11.07 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.62 1.6.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.44-2.7 5.41-5.28 5.7.42.36.79 1.06.79 2.14l-.01 3.17c0 .31.2.67.8.56A11.55 11.55 0 0 0 12 .7Z"/></svg> Код</a></div>
+  <p>Моя реализация Tetris с удержанием фигуры, комбо, очисткой линий и звуковыми эффектами. Поле и анимации рисуются через Canvas 2D.</p><p>Состояние игры связано с интерфейсом через хуки и сигналы.</p><p>Эффекты частиц сопровождают исчезновение линий и другие действия. Проект использует Preact, TypeScript и Vite.</p></div>
+  <div class="media"><a class="shot" href="/assets/tetris.png" aria-label="Увеличить · New Tetris"><img src="/assets/tetris.png" width="1096" height="828" alt="Скриншот · New Tetris"><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></a></div>
+</div>
+<div class="next"><span>Следующий проект</span><a href="/projects/audio/">WebAudio Playground <svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+</article>
+<dialog aria-label="Скриншот"><form method="dialog"><button class="glass" aria-label="Закрыть"><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form><img alt=""></dialog>
+</main>
+<footer id="contact"><div class="frame">
+  <h2>Давай обсудим проект<span>.</span></h2>
+  <div class="actions"><a class="btn primary" href="https://t.me/vic_dev"><svg class="icon i-telegram" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m21 3-3.4 17-7.3-5.8L17 7.5 7.3 13 3 11.6z"/></svg> Написать в Telegram</a><a class="btn glass" href="/assets/Roman-Alenichev-ru.pdf" download>Скачать CV <svg class="icon i-download" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a></div>
+  <div class="social">
+    <a href="https://github.com/vicimpa">GitHub <svg class="icon i-external" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <a href="https://career.habr.com/vic_dev">Хабр Карьера <svg class="icon i-external" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <a href="https://discord.gg/hellcord">HellCord <svg class="icon i-external" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+  <div class="end"><span>© 2026 Роман Аленичев</span><a href="#top">Наверх <svg class="icon i-up" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div>
+</div></footer>
+</body>
+</html>

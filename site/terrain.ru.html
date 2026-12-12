@@ -1,0 +1,17 @@
+<figure class="scope">
+<div class="scope-head mono"><span><i></i> KHAROS / ПОЛИГОН</span><span>22 × 22</span></div>
+<div class="scope-viewport">
+<canvas id="terrain" width="760" height="460" aria-label="Полигон Kharos" aria-describedby="terrain-help"></canvas>
+<span class="reticle r1" aria-hidden="true">+</span><span class="reticle r2" aria-hidden="true">+</span><span class="reticle r3" aria-hidden="true">+</span><span class="reticle r4" aria-hidden="true">+</span>
+</div>
+<div class="scope-tools" id="scope-tools" hidden>
+<form id="seed-form"><label for="seed">Сид</label><input id="seed" type="number" inputmode="numeric" min="0" max="999999" required value="217"><button type="submit" aria-label="Применить сид">↵</button></form>
+<button type="button" id="new-seed">Новая карта</button><button type="button" id="view" aria-pressed="false">Вид сверху</button>
+</div>
+<figcaption>
+<ul class="legend"><li style="--chip:#80b0a0">Топь</li><li style="--chip:#f2bf72">Песок</li><li style="--chip:#b1c390">Камень</li><li style="--chip:#e7e2c7">Горы</li></ul>
+<p id="terrain-help" class="sr-only">Стрелки выбирают клетку. Enter или пробел ставит штаб, если клетка подходит.</p>
+<p id="terrain-status" role="status">Штаб можно поставить на камне.</p>
+</figcaption>
+<noscript><p class="no-script">Для управления полигоном нужен JavaScript.</p></noscript>
+</figure>

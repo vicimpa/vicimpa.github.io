@@ -1,5 +1,6 @@
 """Generate the portfolio pages. Run with python3 site/build.py."""
 import json
+from icons import icon, sprite
 from html import escape
 from pathlib import Path
 from xml.etree.ElementTree import Element, SubElement, ElementTree, register_namespace
@@ -7,46 +8,46 @@ from xml.etree.ElementTree import Element, SubElement, ElementTree, register_nam
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://vicimpa.github.io"
 PROJECTS = json.loads((ROOT / "site/projects.json").read_text())
-PROJECT_BY_ID = {project["id"]: project for project in PROJECTS}
+EXPERIENCE = json.loads((ROOT / "site/experience.json").read_text())
+FEATURED = 6
 TEXT = {
     "ru": {
-        "name": "Роман Аленичев", "workshop": "ЦЕХ", "brand": "Цех",
-        "field": "Полигон", "work": "Верстак", "author": "Автор",
-        "skip": "К содержимому", "language": "Язык сайта", "projects": "Проекты",
-        "case": "О проекте", "source": "Исходный код", "demo": "Открыть проект",
-        "about": "Что внутри", "back": "Все проекты", "related": "Ещё на верстаке",
-        "illustration": "ИЛЛЮСТРАЦИЯ", "screen": "Скриншот проекта",
-        "telegram": "Написать мне", "contact": "На связи", "contact_index": "04 / КОНТАКТЫ",
-        "top": "НАВЕРХ ↑", "github": "Код и проекты", "career": "Хабр Карьера",
-        "profile": "Профиль", "community": "Сообщество", "end": "КОНЕЦ СМЕНЫ ■",
-        "title": "PromiSe#### — Роман Аленичев · TypeScript, игры и аудио",
-        "description": "Портфолио Романа Аленичева, PromiSe#### (vicimpa). Senior Fullstack TypeScript-разработчик. Pixprite, WebAudio Nodes, OpenBomber и другие открытые проекты.",
-        "questions": ["Как собрать игру и инструменты для неё?", "Как сгенерировать целый мир?", "Как работать со звуком и видео?", "Что вынести в библиотеку или демо?", "Как соединять людей?"],
+        "name": "Роман Аленичев", "brand": "Портфолио",
+        "title": "Роман Аленичев — Senior Fullstack Developer · vicimpa",
+        "description": "13+ лет в разработке. Пишу на TypeScript, создаю движки, 3D-редакторы и мультиплеерные игры. Проекты, опыт, контакты и резюме в PDF.",
+        "skip": "К содержимому", "language": "Язык", "menu": "Меню",
+        "nav": ["Проекты", "Опыт", "Обо мне", "Контакты"],
+        "stats": ["Лет в разработке", "Публичных репозиториев", "Игрока в OpenBomber", "Участников HellCord"],
+        "numbers": ["13+", "180+", "32", "3 700+"],
+        "cv": "Скачать CV", "cat": "Погладить Персика", "view": "Показать иллюстрацию", "exit": "Вернуться к резюме",
+        "night": "Ночной режим", "day": "Закат", "music": "Включить музыку", "mute": "Выключить музыку",
+        "filters": ["Все", "Игры", "Графика", "Звук", "Приложения"], "category": "Категории проектов",
+        "more": "Ещё 8 проектов", "less": "Свернуть", "earlier": "Опыт до 2022 года",
+        "stack": ["Интерфейсы", "Сервер", "Графика", "Медиа", "Инфраструктура"],
+        "source": "Код", "demo": "Открыть", "play": "Играть", "download": "Скачать", "join": "Вступить",
+        "back": "Все проекты", "next": "Следующий проект", "screen": "Скриншот", "zoom": "Увеличить",
+        "contact": "Давай обсудим проект", "message": "Написать в Telegram", "career": "Хабр Карьера",
+        "top": "Наверх", "close": "Закрыть", "empty": "Аудио недоступно в этом браузере."
     },
     "en": {
-        "name": "Roman Alenichev", "workshop": "WORKSHOP", "brand": "Workshop",
-        "field": "Test field", "work": "Workbench", "author": "Author",
-        "skip": "Skip to content", "language": "Site language", "projects": "Projects",
-        "case": "Project notes", "source": "Source code", "demo": "Open project",
-        "about": "Inside the project", "back": "All projects", "related": "More from the workbench",
-        "illustration": "ILLUSTRATION", "screen": "Project screenshot",
-        "telegram": "Message me", "contact": "Get in touch", "contact_index": "04 / CONTACT",
-        "top": "BACK TO TOP ↑", "github": "Code and projects", "career": "Habr Career",
-        "profile": "Profile", "community": "Community", "end": "END OF SHIFT ■",
-        "title": "PromiSe#### — Roman Alenichev · TypeScript, games and audio",
-        "description": "Roman Alenichev, PromiSe#### (vicimpa), Senior Fullstack TypeScript developer. Explore Pixprite, WebAudio Nodes, OpenBomber and more open-source projects.",
-        "questions": ["How do you build a game and its tools?", "How do you generate an entire world?", "How do you work with sound and video?", "What belongs in a library or demo?", "How do you connect people?"],
+        "name": "Roman Alenichev", "brand": "Portfolio",
+        "title": "Roman Alenichev — Senior Fullstack Developer · vicimpa",
+        "description": "13+ years in software. I build game engines, 3D editors and multiplayer games with TypeScript. Projects, work history, contacts and PDF résumé.",
+        "skip": "Skip to content", "language": "Language", "menu": "Menu",
+        "nav": ["Projects", "Experience", "About me", "Contact"],
+        "stats": ["Years in development", "Public repositories", "OpenBomber players", "HellCord members"],
+        "numbers": ["13+", "180+", "32", "3,700+"],
+        "cv": "Download CV", "cat": "Pet the cat", "view": "View artwork", "exit": "Back to résumé",
+        "night": "Night mode", "day": "Sunset", "music": "Play music", "mute": "Mute music",
+        "filters": ["All", "Games", "Graphics", "Audio", "Apps"], "category": "Project categories",
+        "more": "8 more projects", "less": "Show less", "earlier": "Experience before 2022",
+        "stack": ["Frontend", "Backend", "Graphics", "Media", "Infrastructure"],
+        "source": "Code", "demo": "Launch", "play": "Play", "download": "Download", "join": "Join",
+        "back": "All projects", "next": "Next project", "screen": "Screenshot", "zoom": "Enlarge",
+        "contact": "Let’s talk", "message": "Message on Telegram", "career": "Habr Career",
+        "top": "Back to top", "close": "Close", "empty": "Audio is unavailable in this browser."
     },
 }
-GROUPS = [
-    ["pixprite", "openbomber", "new-tetris"],
-    ["kharos", "citylabs"],
-    ["yummywatch", "w-nodes", "audio", "my-player"],
-    ["toolkit", "particles", "graph-calc"],
-    ["hellcord", "chatroulette"],
-]
-
-
 def route(lang, project=None):
     prefix = "/en/" if lang == "en" else "/"
     return prefix + ("projects/" + project["id"] + "/" if project else "")
@@ -55,9 +56,9 @@ def route(lang, project=None):
 def head(lang, project=None):
     text = TEXT[lang]
     url = BASE + route(lang, project)
-    title = text["title"] if project is None else project["name"] + " — " + project[lang]["title"] + " | PromiSe####"
+    title = text["title"] if project is None else project["name"] + " — " + project[lang]["title"] + " | " + text["name"]
     description = text["description"] if project is None else project[lang]["description"]
-    image = "/assets/" + (project.get("image", "avatar.png") if project else "avatar.png")
+    image = "/assets/" + (project.get("image", "dusk.webp") if project else "dusk.webp")
     locale = "ru_RU" if lang == "ru" else "en_US"
     person = {
         "@type": "Person", "@id": BASE + "/#person", "name": text["name"],
@@ -73,7 +74,7 @@ def head(lang, project=None):
         "isPartOf": {"@id": BASE + "/#website"},
         "about": {"@id": BASE + "/#person"},
     }
-    graph = [person, {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "PromiSe#### / " + text["brand"], "inLanguage": ["ru", "en"]}, page]
+    graph = [person, {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "vicimpa / " + text["brand"], "inLanguage": ["ru", "en"]}, page]
     if project:
         work = {
             "@type": "CreativeWork", "@id": url + "#project", "name": project["name"],
@@ -91,7 +92,7 @@ def head(lang, project=None):
     structured = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("<", "\\u003c")
     return f"""<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#222824">
+<meta name="theme-color" content="#0b0c16">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(description, quote=True)}">
 <meta name="author" content="{escape(text['name'])} / PromiSe####">
@@ -101,124 +102,215 @@ def head(lang, project=None):
 <meta property="og:title" content="{escape(title, quote=True)}">
 <meta property="og:description" content="{escape(description, quote=True)}">
 <meta property="og:url" content="{url}">
-<meta property="og:site_name" content="PromiSe#### / {text['brand']}">
+<meta property="og:site_name" content="vicimpa / {text['brand']}">
 <meta property="og:locale" content="{locale}">
 <meta property="og:locale:alternate" content="{'en_US' if lang == 'ru' else 'ru_RU'}">
 <meta property="og:image" content="{BASE}{image}">
-<meta property="og:image:alt" content="{escape(project['name'] if project else 'PromiSe####', quote=True)}">
-<meta name="twitter:card" content="{'summary_large_image' if project and project.get('image') else 'summary'}">
+<meta property="og:image:alt" content="{escape(project['name'] if project else text['name'], quote=True)}">
+<meta name="twitter:card" content="{'summary_large_image' if image else 'summary'}">
 <meta name="twitter:title" content="{escape(title, quote=True)}">
 <meta name="twitter:description" content="{escape(description, quote=True)}">
 <meta name="twitter:image" content="{BASE}{image}">
-<link rel="icon" href="/assets/avatar.png" type="image/png">
-<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+{'<link rel="preload" href="/assets/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>' if lang == 'ru' else ''}
+<link rel="stylesheet" href="/style.css?v=26">
 <script type="application/ld+json">{structured}</script>
-{'<script src="/workshop.js" defer></script>' if project is None else ''}"""
+<script defer src="/portfolio.js?v=26"></script>
+{'<script defer src="/workshop.js?v=26"></script>' if project and project['id'] == 'kharos' else ''}"""
 
 
-def header(lang, project=None):
-    text = TEXT[lang]
-    home = route(lang)
-    navigation = "".join(f'<a href="{home}#{key}">{text[label]}</a>' for key, label in (("field", "field"), ("work", "work"), ("about", "author")))
-    language_links = []
+def header(lang, project):
+    t = TEXT[lang]
+    home = route(lang) if project else ""
+    nav = "".join(f'<a href="{home}#{key}">{label}</a>' for key, label in zip(
+        ("work", "experience", "about", "contact"), t["nav"]))
+    links = []
     for language in TEXT:
-        current = ' aria-current="page"' if language == lang else ""
-        language_links.append(f'<a href="{route(language, project)}" lang="{language}" hreflang="{language}"{current}>{language.upper()}</a>')
-    languages = "".join(language_links)
-    return f"""<a class="skip" href="#content">{text['skip']}</a>
-<header class="top" id="top"><div class="frame bar">
-<a class="brand" href="{home}"><img src="/assets/avatar.png" alt="" width="32" height="32"> PromiSe####<span>/ {text['workshop']}</span></a>
-<nav aria-label="{text['projects']}">{navigation}</nav>
-<nav class="languages" aria-label="{text['language']}">{languages}</nav>
+        active = ' aria-current="page"' if language == lang else ""
+        links.append(f'<a href="{route(language, project)}" lang="{language}" hreflang="{language}"{active}>{language.upper()}</a>')
+    return f"""<a class="skip" href="#content">{t['skip']}</a>
+<header id="top"><div class="frame bar">
+  <a class="brand" href="{home or '#top'}"><img width="40" height="40" src="/assets/mark.svg" alt=""><span>vicimpa<b>_</b></span></a>
+  <nav id="nav" aria-label="{t['menu']}">{nav}</nav>
+  <div class="tools"><a class="github" href="https://github.com/vicimpa" aria-label="GitHub">{icon('github')}</a>
+    <nav class="languages" aria-label="{t['language']}">{'<span>/</span>'.join(links)}</nav>
+    <button id="menu" aria-label="{t['menu']}" aria-expanded="false" aria-controls="nav" hidden>{icon('menu')}{icon('close')}</button>
+  </div>
 </div></header>"""
 
 
+def cv(lang):
+    return f'<a class="btn glass" href="/assets/Roman-Alenichev-{lang}.pdf" download>{TEXT[lang]["cv"]} {icon("download")}</a>'
+
+
 def footer(lang):
-    text = TEXT[lang]
-    return f"""<footer class="contact" id="contact"><div class="frame">
-<div class="section-index mono"><span>{text['contact_index']}</span><a href="#top">{text['top']}</a></div>
-<div class="contact-grid"><h2>{text['contact']}<span>.</span></h2><div class="contact-links">
-<a href="https://t.me/vic_dev">Telegram <span>{text['telegram']} ↗</span></a>
-<a href="https://github.com/vicimpa">GitHub <span>{text['github']} ↗</span></a>
-<a href="https://career.habr.com/vic_dev">{text['career']} <span>{text['profile']} ↗</span></a>
-<a href="https://discord.gg/hellcord">HellCord <span>{text['community']} ↗</span></a></div></div>
-<div class="credits mono"><span>{text['name']} / PromiSe####</span><span>{text['end']}</span></div></div></footer>"""
+    t = TEXT[lang]
+    return f"""<footer id="contact"><div class="frame">
+  <h2>{t['contact']}<span>.</span></h2>
+  <div class="actions"><a class="btn primary" href="https://t.me/vic_dev">{icon('telegram')} {t['message']}</a>{cv(lang)}</div>
+  <div class="social">
+    <a href="https://github.com/vicimpa">GitHub {icon('external')}</a>
+    <a href="https://career.habr.com/vic_dev">{t['career']} {icon('external')}</a>
+    <a href="https://discord.gg/hellcord">HellCord {icon('external')}</a>
+  </div>
+  <div class="end"><span>© 2026 {t['name']}</span><a href="#top">{t['top']} {icon('up')}</a></div>
+</div></footer>"""
 
 
-def art(project, lang):
-    text = TEXT[lang]
-    if project.get("image"):
-        return f'<figure class="project-shot"><img src="/assets/{project["image"]}" width="{project['image_width']}" height="{project['image_height']}" alt="{text["screen"]} — {escape(project["name"])}" loading="lazy"><figcaption>{text["screen"]} / {escape(project["name"])}</figcaption></figure>'
-    path = ROOT / "site/art" / (project["id"] + ".html")
-    if path.exists():
-        return path.read_text().replace("ИЛЛЮСТРАЦИЯ", text["illustration"])
-    return f'<div class="project-type" aria-hidden="true"><span>{escape(project["name"])}</span><small>{" / ".join(project["tags"])}</small></div>'
+def scene(lang):
+    t = TEXT[lang]
+    return f"""<div class="scene">
+    <img class="dusk" src="/assets/dusk.webp" alt="" width="1962" height="801" fetchpriority="high">
+    <div class="night"></div><div class="stars" aria-hidden="true"></div>
+    <button class="cat" hidden aria-label="{t['cat']}"></button>
+  </div>"""
 
 
-def actions(project, lang, detail=False):
-    text = TEXT[lang]
-    links = f'<a class="inline" href="{project["repository"]}">{text["source"]} ↗</a>'
-    if project.get("download"):
-        label = "Скачать приложение" if lang == "ru" else "Download app"
-        links = f'<a class="inline" href="{project["download"]}">{label} ↗</a>' + links
-    if project.get("demo"):
-        links += f'<a class="inline" href="{project["demo"]}">{text["demo"]} ↗</a>'
-    if not detail:
-        links += f'<a class="inline" href="{route(lang, project)}">{text["case"]} →</a>'
-    return '<div class="project-actions">' + links + "</div>"
+def controls(lang):
+    t = TEXT[lang]
+    def button(key, label, active, symbol):
+        return f'<button id="{key}" aria-label="{t[label]}" title="{t[label]}" data-off="{t[label]}" data-on="{t[active]}" aria-pressed="false">{symbol}</button>'
+    equalizer = '<span class="equalizer" aria-hidden="true">' + '<i></i>' * 5 + '</span>'
+    return f"""<div class="controls" hidden>
+      {button('music','music','mute',equalizer)}
+      {button('theme','night','day',icon('moon') + icon('sun'))}
+      {button('expand','view','exit',icon('expand') + icon('shrink'))}
+      <span class="audio-error" role="status" hidden>{t['empty']}</span>
+    </div>"""
 
 
-def tags(project):
-    return '<div class="tags">' + "".join(f'<span>{escape(tag)}</span>' for tag in project["tags"]) + "</div>"
+def stats(lang):
+    t = TEXT[lang]
+    links = ["#experience","https://github.com/vicimpa?tab=repositories",route(lang, PROJECTS[2]),route(lang) + "projects/hellcord/"]
+    items = ""
+    for key, link, value, caption in zip(['terminal','box','game','people'],links,t['numbers'],t['stats']):
+        items += f'<a href="{link}">{sprite(key)}<div><strong>{value}</strong><span>{caption}</span></div></a>'
+    return f'<div class="frame stats">{items}</div>'
 
 
-def bench(lang):
-    routes = []
-    for number, ids in enumerate(GROUPS):
-        links = "".join(f'<a data-project="{key}" href="{route(lang, PROJECT_BY_ID[key])}" aria-controls="{key}">{escape(PROJECT_BY_ID[key]["name"])}</a>' for key in ids)
-        routes.append(f'<div class="route"><h3><span class="mono">{number + 1}.</span> {TEXT[lang]["questions"][number]}</h3><div>{links}</div></div>')
-    cards = []
-    for project in PROJECTS:
-        content = project[lang]
-        cards.append(f"""<article id="{project['id']}" class="dossier">
-{art(project, lang)}<div class="dossier-copy"><h3>{escape(content['title'])}</h3>
-<p>{escape(content['description'])}</p>{tags(project)}{actions(project, lang)}</div></article>""")
-    return '<div class="bench"><div class="project-list">' + "".join(routes) + '</div><div class="dossiers" aria-live="polite">' + "".join(cards) + "</div></div>"
+def filters(lang):
+    t=TEXT[lang]
+    keys=['all','games','graphics','audio','apps']
+    buttons=''.join(f'<button data-group="{k}" aria-pressed="{str(k=="all").lower()}">{label}</button>' for k,label in zip(keys,t["filters"]))
+    return f'<div class="filters" role="group" aria-label="{t["category"]}" hidden>{buttons}</div>'
 
 
-def document(lang, body, project=None):
-    return f'<!doctype html>\n<html lang="{lang}">\n<head>{head(lang, project)}</head>\n<body>{header(lang, project)}<main id="content">{body}</main>{footer(lang)}</body></html>\n'
+def tags(p):
+    items=''.join(f'<li>{escape(tag)}</li>' for tag in p['tags'])
+    return f'<ul class="tags">{items}</ul>'
 
 
-def save(url, content):
-    target = ROOT / url.lstrip("/") / "index.html"
+def actions(lang, p):
+    t = TEXT[lang]
+    label = 'play' if p['group']=='games' else 'join' if p['id']=='hellcord' else 'demo'
+    url = p.get("demo") or p.get("download")
+    if p.get("download"):
+        label = 'download'
+    launch = f'<a class="launch" href="{url}">{t[label]} {icon("external")}</a>' if url else ""
+    return f"""<div class="links">{launch}<a href="{p['repository']}">{icon('github')} {t['source']}</a></div>"""
+
+
+def cards(lang):
+    t = TEXT[lang]
+    result = []
+    for i, p in enumerate(PROJECTS):
+        name = escape(p["name"])
+        title = f'<h3><a href="{route(lang,p)}">{name}{icon("arrow")}</a></h3>'
+        if i < FEATURED:
+            result.append(f"""<article class="card" data-type="{p['group']}">
+  <div class="cover"><img loading="lazy" decoding="async" width="{p['image_width']}" height="{p['image_height']}" src="/assets/{p['image']}" alt=""></div>
+  <div class="card-text">{title}<p>{escape(p[lang]['description'])}</p>{tags(p)}{actions(lang,p)}</div>
+</article>""")
+        else:
+            result.append(f"""<article class="row" data-type="{p['group']}">{title}<p>{escape(p[lang]['title'])}</p>{actions(lang,p)}</article>""")
+    extras = ''.join(result[FEATURED:])
+    return f"""<div class="cards">{''.join(result[:FEATURED])}</div>
+<div class="archive" id="archive">{extras}</div>
+<button class="more" aria-controls="archive" aria-expanded="false" hidden>{icon('plus')}<span>{t['more']}</span><span>{t['less']}</span></button>"""
+
+
+def experience(lang):
+    t=TEXT[lang]
+    jobs=[]
+    for job in EXPERIENCE:
+        name=job.get('name_en',job['name']) if lang=='en' else job['name']
+        skills=f'<small>{job["tags"]}</small>' if job.get('tags') else ''
+        jobs.append(f"""<article class="job"><div><h3>{name}</h3><span>{job['years']}</span></div>
+        <strong>{job['role']}</strong><p>{job[lang]}</p>{skills}</article>""")
+    return f"""<div class="jobs">{''.join(jobs[:4])}
+    <details><summary>{icon('plus')} {t['earlier']}</summary>{''.join(jobs[4:])}</details></div>"""
+
+
+def stack(lang):
+    tech = ['TypeScript, React, SvelteKit, Vite', 'Bun, Elysia, MongoDB, Redis',
+            'WebGL, GLSL, Three.js, PixiJS', 'Web Audio, WebRTC, WebSocket',
+            'Linux, Docker, S3, CI/CD']
+    rows = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k,v in zip(TEXT[lang]['stack'],tech))
+    return f'<dl>{rows}</dl>'
+
+
+def home(lang):
+    html=(ROOT / "site" / f"home.{lang}.html").read_text()
+    values=dict(SCENE=scene(lang),CONTROLS=controls(lang),STATS=stats(lang),DOWN=icon("down"),
+                EXTERNAL=icon("external"),CV=cv(lang),FILTER=filters(lang),PROJECTS=cards(lang),
+                EXPERIENCE=experience(lang),STACK=stack(lang))
+    for k,v in values.items():
+        html=html.replace(f'@@{k}@@',v)
+    assert '@@' not in html
+    return html
+
+
+def project_page(lang,p):
+    t = TEXT[lang]
+    data=p[lang]
+    next_p=PROJECTS[(PROJECTS.index(p)+1)%len(PROJECTS)]
+    details="".join(f"<p>{escape(s)}</p>" for s in data["details"])
+    art = ROOT / "site/art" / (p["id"]+".html")
+    media = extra = ""
+    if p.get("image"):
+        media = f"""<a class="shot" href="/assets/{p['image']}" aria-label="{t['zoom']} · {p['name']}"><img src="/assets/{p['image']}" width="{p['image_width']}" height="{p['image_height']}" alt="{t['screen']} · {p['name']}">{icon('expand')}</a>"""
+        if p.get('extra'):
+            media += f"""<a class="shot" href="/assets/{p['extra']}"><img loading="lazy" src="/assets/{p['extra']}" width="1152" height="{p['image_height']}" alt="{t['screen']} · {p['name']} 2">{icon('expand')}</a>"""
+    elif art.exists():
+        media=art.read_text()
+    if p['id']=='kharos':
+        extra=(ROOT / "site" / f"terrain.{lang}.html").read_text()
+    return f"""<article class="frame case">
+<a class="text-link" href="{route(lang)}#work">{icon('back')} {t['back']}</a>
+<h1>{escape(p['name'])}<span>.</span></h1>
+<div class="case-body">
+  <div><h2>{escape(data['title'])}</h2>{tags(p)}{actions(lang,p)}
+  <p>{escape(data['description'])}</p>{details}</div>
+  <div class="media">{media}</div>
+</div>{extra}
+<div class="next"><span>{t['next']}</span><a href="{route(lang,next_p)}">{next_p['name']} {icon('arrow')}</a></div>
+</article>
+<dialog aria-label="{t['screen']}"><form method="dialog"><button class="glass" aria-label="{t['close']}">{icon('close')}</button></form><img alt=""></dialog>"""
+
+
+def save(lang, project=None):
+    url=route(lang,project)
+    target=ROOT/url.lstrip("/")/"index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(content)
+    target.write_text(f"""<!doctype html>
+<html lang="{lang}">
+<head>
+{head(lang,project)}
+</head>
+<body class="{'detail' if project else 'home'}">
+{header(lang,project)}
+<main id="content">
+{project_page(lang,project) if project else home(lang)}
+</main>
+{footer(lang)}
+</body>
+</html>
+""")
+    return BASE+url
 
 
-urls = []
-for lang in TEXT:
-    home = (ROOT / "site" / f"home.{lang}.html").read_text().replace("@@PROJECTS@@", bench(lang)).replace("@@PROJECT_COUNT@@", str(len(PROJECTS)))
-    save(route(lang), document(lang, home))
-    urls.append(BASE + route(lang))
-    for project in PROJECTS:
-        text = TEXT[lang]
-        content = project[lang]
-        group = next(group for group in GROUPS if project["id"] in group)
-        siblings = [PROJECT_BY_ID[key] for key in group if key != project["id"]]
-        related = "".join(f'<a href="{route(lang, item)}">{escape(item["name"])} →</a>' for item in siblings)
-        details = "".join(f"<p>{escape(paragraph)}</p>" for paragraph in content["details"])
-        body = f"""<article class="case-page frame">
-<a class="jump" href="{route(lang)}#work">← {text['back']}</a>
-<p class="mono case-label">{text['case']} / {escape(project['name'])}</p>
-<h1>{escape(project['name'])}<span>.</span></h1>
-<p class="case-subtitle">{escape(content['title'])}</p>
-<div class="case-grid"><div class="case-copy"><p>{escape(content['description'])}</p>{tags(project)}{actions(project, lang, True)}
-<h2>{text['about']}</h2>{details}
-<nav class="related" aria-label="{text['related']}"><h3>{text['related']}</h3>{related}</nav></div>{art(project, lang)}</div></article>"""
-        save(route(lang, project), document(lang, body, project))
-        urls.append(BASE + route(lang, project))
-
+urls=[save(lang,p) for lang in TEXT for p in [None,*PROJECTS]]
 namespace = "http://www.sitemaps.org/schemas/sitemap/0.9"
 register_namespace("", namespace)
 sitemap = Element(f"{{{namespace}}}urlset")

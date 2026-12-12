@@ -1,5 +1,20 @@
-# Portfolio sources
+# Portfolio
 
-Edit project descriptions in `projects.json` and the home-page copy in `home.ru.html` or `home.en.html`. Shared styles and interactions live at the repository root in `style.css` and `workshop.js`.
+GitHub Pages publishes the generated files at the root of `master`. Keep the older standalone applications and project directories intact.
 
-Run `python3 site/build.py` from the repository root to regenerate the Russian and English pages, sitemap and robots.txt. Python's standard library is sufficient. Commit both the sources and generated pages. GitHub Pages publishes from the root of `master`.
+- Edit `home.ru.html` and `home.en.html` for introductory copy. Shared templates live in `build.py` and the small vector icons in `icons.py`.
+- Edit `projects.json` for cards and detail pages. The first six entries appear as cards. The remaining projects form a searchable-by-category archive.
+- Update `experience.json` for work history. The PDFs use the first four roles and selected projects.
+- `style.css` and `portfolio.js` handle the layout, scene, audio and filters. `workshop.js` and the terrain fragments belong to the Kharos demo.
+- The web fonts Inter and Tiny5 are self-hosted under the SIL OFL. Licences are included in assets.
+
+## Build and check
+
+Run the following from the repository root with Python 3.10 or later. Commit both source files and generated pages.
+
+```sh
+python3 -B site/build.py
+python3 -B site/check.py
+```
+
+To regenerate the two one-page PDFs, install ReportLab and run `python3 site/resume.py`. Arial is used on macOS. Other systems can set `CV_REGULAR` and `CV_BOLD` to paths to TrueType fonts with Cyrillic support. Review the rendered pages when changing fonts or copy.
