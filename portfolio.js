@@ -94,7 +94,18 @@
     button.setAttribute("aria-label", label);
   }
   function changeTheme(night) {
-    if (night) $(".night").style.backgroundImage = 'url("/assets/night.webp")';
+    if (night) {
+      $(".night").style.backgroundImage = 'url("/assets/night.webp")';
+      for (const cover of all("[data-dark]")) {
+        const image = new Image();
+        image.className = "after-dark";
+        image.loading = "lazy";
+        image.alt = "";
+        image.src = cover.dataset.dark;
+        cover.append(image);
+        cover.removeAttribute("data-dark");
+      }
+    }
     root.toggleAttribute("data-night", night);
     state(theme, night);
   }
@@ -158,7 +169,7 @@
     } finally { music.disabled = false; }
   });
   window.addEventListener("pagehide", () => {
-    if (score) score.stop();
+    if (score && music.getAttribute("aria-pressed") === "true") score.stop();
     state(music, false);
   });
 

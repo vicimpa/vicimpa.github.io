@@ -88,11 +88,11 @@ header{position:relative;z-index:5}
 @keyframes pet{0%{transform:translateY(12px) scale(.5)}20%{transform:translateY(-4px) scale(1.1)}75%{opacity:1}to{transform:translateY(-45px);opacity:0}}
 .status{font-size:clamp(13px,1vw,16px);font-weight:500;gap:11px;color:#e1e4ec;margin-bottom:clamp(19px,1.6vw,27px);letter-spacing:.002em}
 .status i{display:block;width:9px;height:9px;background:#66e4a6;box-shadow:0 0 0 4px #50d69d16,0 0 12px #52efac7a;border-radius:50%;margin-left:3px}
-h1{font-size:clamp(80px,7vw,128px);font-weight:765;line-height:.96;letter-spacing:-.066em;margin-left:-.048em}
-.hero-copy h1 span{display:inline-block;font-size:0;width:calc(clamp(80px,7vw,128px)*.117);aspect-ratio:1;margin-left:clamp(7px,.55vw,10px);background:var(--accent)}
+h1{font-size:clamp(80px,7vw,128px);font-weight:745;line-height:.98;letter-spacing:-.049em;margin-left:-.048em}
+.hero-copy h1 span{display:inline-block;overflow:hidden;vertical-align:baseline;color:transparent;width:.113em;height:.113em;margin-left:.075em;background:var(--accent)}
 .role{font-size:clamp(20px,1.74vw,32px);font-weight:615;gap:12px;line-height:1.3;letter-spacing:-.03em;margin:clamp(20px,1.55vw,28px) 0 14px}
 .role span{font:normal 1.28em/.82 Tiny,var(--mono);letter-spacing:-.06em;transform:translateY(-1px)}
-.lead{max-width:min(35vw,490px);color:#c6c7d6;font-size:clamp(16px,1.27vw,22px);line-height:1.6;text-wrap:pretty;letter-spacing:-.012em}
+.lead{max-width:min(35vw,490px);color:#c6c7d6;font-size:clamp(16px,1.27vw,22px);line-height:1.6;text-wrap:balance;letter-spacing:-.012em}
 .actions{gap:14px;flex-wrap:wrap;margin-top:clamp(26px,2.15vw,40px)}
 .btn{gap:14px;justify-content:center;font-size:clamp(14px,1.08vw,17px);font-weight:635;min-height:clamp(50px,3.8vw,64px);padding:0 clamp(20px,1.65vw,32px);border:1px solid transparent;border-radius:11px;letter-spacing:-.018em;transition:background .3s,color .3s,transform .3s var(--ease),box-shadow .3s}
 .primary{color:#1b1121;background:var(--accent);box-shadow:0 5px 25px #ff975312}
@@ -143,8 +143,10 @@ html.cinema{overflow:hidden}
 .filters button[aria-pressed=true]{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 23%,transparent);background:color-mix(in srgb,var(--accent) 9%,transparent)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:clamp(18px,1.65vw,34px)}
 .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .38s var(--ease),border-color .3s}
-.cover{aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:#151928}
-.cover img{width:100%;height:100%;transition:transform .65s var(--ease)}
+.cover{position:relative;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:#151928}
+.cover img{width:100%;height:100%;transition:transform .65s var(--ease),opacity .8s}
+.cover .after-dark{position:absolute;inset:0;opacity:0}
+[data-night] .cover .after-dark{opacity:1}
 .card-text{padding:clamp(19px,1.7vw,31px);padding-bottom:18px;flex-direction:column;align-items:stretch;flex:1}
 h3 a{display:flex;align-items:center;gap:12px;justify-content:space-between}
 h3 a::after{content:"";position:absolute;inset:0;z-index:1}
@@ -194,7 +196,7 @@ h3 .icon{color:var(--dim);transition:transform .3s var(--ease)}
 summary{list-style:none;padding-block:12px;justify-content:start;width:max-content;color:var(--soft)}
 summary::-webkit-details-marker{display:none}
 details .job{margin-top:26px;padding-bottom:12px}
-.alias{gap:12px!important;font-size:15px!important;letter-spacing:-.02em}
+.side .alias{gap:12px;font-size:15px;letter-spacing:-.02em}
 .alias span{opacity:.5}
 .bio p{font-size:clamp(18px,1.4vw,25px);line-height:1.61;letter-spacing:-.025em;color:#dedfea}
 .bio p+p{margin-top:20px}
@@ -275,7 +277,6 @@ html:has(dialog[open]){overflow:hidden}
   .lead{font-size:15px}
   .scene{width:118%;left:-10%}
   .stage{min-height:540px;padding-block:112px 60px}
-  .hero-copy h1 span{width:9px}
   .split{grid-template-columns:.75fr 1.15fr}
   .tools{gap:10px}
   #nav{gap:19px}
@@ -302,7 +303,7 @@ html:has(dialog[open]){overflow:hidden}
   .hero-copy .btn{padding-inline:13px;font-size:13px;gap:8px}
   .hero-copy .icon{width:16px}
   .stage{min-height:510px}
-  .scene{width:131%;left:-15%}
+  .scene{width:124%;left:-15%}
   .stats{grid-template-columns:1fr 1fr;gap:28px 0}
   .stats a,.stats a:first-child,.stats a:last-child{justify-content:flex-start;padding:0 7%;gap:16px}
   .stats svg{width:42px}
@@ -337,8 +338,7 @@ html:has(dialog[open]){overflow:hidden}
   .hero-copy{max-width:none}
   .status{font-size:13px;gap:10px;margin-bottom:15px;min-height:28px}
   .status i{width:8px;height:8px}
-  h1{font-size:clamp(54px,15.2vw,86px);line-height:.96;letter-spacing:-.061em}
-  .hero-copy h1 span{width:clamp(7px,1.8vw,11px);margin-left:5px}
+  h1{font-size:clamp(54px,15.2vw,86px);line-height:.98;letter-spacing:-.048em}
   .role{margin:18px 0 11px;font-size:clamp(18px,4.9vw,25px);gap:10px}
   .lead{max-width:490px;font-size:clamp(15px,3.8vw,18px);line-height:1.55}
   .hero-copy .actions{margin-top:24px;gap:12px;flex-wrap:nowrap}
@@ -405,7 +405,7 @@ html:has(dialog[open]){overflow:hidden}
   .filters{gap:2px}
   .filters button{font-size:clamp(11px,3.04vw,13px);padding:9px 1.75vw;border-radius:8px}
   .section-title{gap:16px}
-  .alias{font-size:14px!important}
+  .side .alias{font-size:14px}
   footer .actions{align-items:stretch}
   footer .btn{width:100%}
 }

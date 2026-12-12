@@ -1,5 +1,6 @@
 """Generate the portfolio pages. Run with python3 site/build.py."""
 import json
+from hashlib import sha256
 from icons import icon, sprite
 from html import escape
 from pathlib import Path
@@ -10,6 +11,9 @@ BASE = "https://vicimpa.github.io"
 PROJECTS = json.loads((ROOT / "site/projects.json").read_text())
 EXPERIENCE = json.loads((ROOT / "site/experience.json").read_text())
 FEATURED = 6
+VERSIONS = {name: sha256((ROOT / name).read_bytes()).hexdigest()[:10]
+            for name in ("style.css", "portfolio.js", "workshop.js")}
+
 TEXT = {
     "ru": {
         "name": "Роман Аленичев", "brand": "Портфолио",
@@ -17,9 +21,9 @@ TEXT = {
         "description": "13+ лет в разработке. Пишу на TypeScript, создаю движки, 3D-редакторы и мультиплеерные игры. Проекты, опыт, контакты и резюме в PDF.",
         "skip": "К содержимому", "language": "Язык", "menu": "Меню",
         "nav": ["Проекты", "Опыт", "Обо мне", "Контакты"],
-        "stats": ["Лет в разработке", "Публичных репозиториев", "Игрока в OpenBomber", "Участников HellCord"],
+        "stats": ["лет в разработке", "публичных репозиториев", "игрока в OpenBomber", "участников HellCord"],
         "numbers": ["13+", "180+", "32", "3 700+"],
-        "cv": "Скачать CV", "cat": "Погладить Персика", "view": "Показать иллюстрацию", "exit": "Вернуться к резюме",
+        "cv": "Скачать CV", "cat": "Погладить кота", "view": "Показать иллюстрацию", "exit": "Вернуться к резюме",
         "night": "Ночной режим", "day": "Закат", "music": "Включить музыку", "mute": "Выключить музыку",
         "filters": ["Все", "Игры", "Графика", "Звук", "Приложения"], "category": "Категории проектов",
         "more": "Ещё 8 проектов", "less": "Свернуть", "earlier": "Опыт до 2022 года",
@@ -35,7 +39,7 @@ TEXT = {
         "description": "13+ years in software. I build game engines, 3D editors and multiplayer games with TypeScript. Projects, work history, contacts and PDF résumé.",
         "skip": "Skip to content", "language": "Language", "menu": "Menu",
         "nav": ["Projects", "Experience", "About me", "Contact"],
-        "stats": ["Years in development", "Public repositories", "OpenBomber players", "HellCord members"],
+        "stats": ["years in development", "public repositories", "OpenBomber players", "HellCord members"],
         "numbers": ["13+", "180+", "32", "3,700+"],
         "cv": "Download CV", "cat": "Pet the cat", "view": "View artwork", "exit": "Back to résumé",
         "night": "Night mode", "day": "Sunset", "music": "Play music", "mute": "Mute music",
@@ -90,6 +94,7 @@ def head(lang, project=None):
         }])
     alternates = "".join(f'<link rel="alternate" hreflang="{language}" href="{BASE}{route(language, project)}">\n' for language in TEXT)
     structured = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("<", "\\u003c")
+    terrain = f'<script defer src="/workshop.js?v={VERSIONS["workshop.js"]}"></script>' if project and project["id"]=="kharos" else ""
     return f"""<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0c16">
@@ -114,10 +119,10 @@ def head(lang, project=None):
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 {'<link rel="preload" href="/assets/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>' if lang == 'ru' else ''}
-<link rel="stylesheet" href="/style.css?v=26">
+<link rel="stylesheet" href="/style.css?v={VERSIONS['style.css']}">
 <script type="application/ld+json">{structured}</script>
-<script defer src="/portfolio.js?v=26"></script>
-{'<script defer src="/workshop.js?v=26"></script>' if project and project['id'] == 'kharos' else ''}"""
+<script defer src="/portfolio.js?v={VERSIONS['portfolio.js']}"></script>
+{terrain}"""
 
 
 def header(lang, project):
@@ -218,8 +223,9 @@ def cards(lang):
         name = escape(p["name"])
         title = f'<h3><a href="{route(lang,p)}">{name}{icon("arrow")}</a></h3>'
         if i < FEATURED:
+            night = f' data-dark="/assets/{p["extra"]}"' if p["id"] in {"kharos", "openbomber"} else ""
             result.append(f"""<article class="card" data-type="{p['group']}">
-  <div class="cover"><img loading="lazy" decoding="async" width="{p['image_width']}" height="{p['image_height']}" src="/assets/{p['image']}" alt=""></div>
+  <div class="cover"{night}><img loading="lazy" decoding="async" width="{p['image_width']}" height="{p['image_height']}" src="/assets/{p['image']}" alt=""></div>
   <div class="card-text">{title}<p>{escape(p[lang]['description'])}</p>{tags(p)}{actions(lang,p)}</div>
 </article>""")
         else:
