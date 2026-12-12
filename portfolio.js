@@ -213,6 +213,10 @@
         const bar = Math.floor(step / 8) % chords.length;
         const beat = step % 8;
         const [bass, ...keys] = chords[bar];
+        if (beat%2===0) {
+          const at = performance.now() + (next-audio.currentTime)*1000;
+          document.dispatchEvent(new CustomEvent("portfolio:beat", {detail:at}));
+        }
         if (!beat || beat === 5) note(bass, next, 2.75, beat ? .09 : .16);
         if (!beat) keys.forEach((key,i) => note(key, next+i*.035, 3.4, .078, "triangle"));
         const lead = melody[bar][beat];
