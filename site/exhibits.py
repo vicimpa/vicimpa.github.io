@@ -16,11 +16,11 @@ INTRO = {
         'Я написал движок и сетевой протокол для аркады на 32 игрока. В каждом раунде меняются карта и погода. На снегу даже остаются следы.',
         'I wrote the engine and network protocol for a 32-player arcade game. Each round brings a different map and weather. You even leave footprints in the snow.'),
     'citylabs': (
-        'Этот квартал Весперы я взял из файла города. В редакторе можно проложить дорогу, перестроить квартал и выгрузить сцену в GLB. Здесь я оставил контуры и высоты 58 зданий.',
-        'This district comes straight from the Vespera city file. In the editor you can lay roads, rebuild city blocks and export the scene as a GLB. This view uses the footprints and heights of 58 buildings.'),
+        'В этом квартале Весперы 58 зданий. Я взял их контуры и высоты из файла города и отрисовал в свете за окном. В самом редакторе можно проложить дороги и выгрузить сцену в GLB.',
+        'This block of Vespera has 58 buildings. I took their footprints and heights from the city file and lit them to match the sky outside my window. In the editor you can lay roads and export the scene as a GLB.'),
     'yummywatch': (
-        'Чтобы вспомнить, на какой серии остановился, достаточно открыть плеер. В нём можно выбрать озвучку и продолжить с того же места. А в Discord показывает, что сейчас идёт.',
-        'The player remembers your episode and playback position. You can pick a dub and continue where you left off. It can also show what you’re watching on Discord.'),
+        'Мой плеер для аниме запоминает серию и секунду, на которой ты остановился. Для Discord я сделал интеграцию, которая выводит обложку и прогресс просмотра прямо в профиль.',
+        'My anime player remembers where you stopped, right down to the second. I also built a Discord integration that puts the cover art and playback progress on your profile.'),
 }
 LAUNCH = {
     'kharos': ('Играть в Kharos', 'Play Kharos'), 'openbomber': ('Играть онлайн', 'Play online'),
