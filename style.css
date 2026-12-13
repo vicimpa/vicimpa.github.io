@@ -334,7 +334,7 @@ footer{position:relative;isolation:isolate;padding-top:clamp(80px,8vw,150px);bor
 #terrain{display:block;width:100%;height:auto;background:#20251e;cursor:crosshair}
 .scope-tools{margin:20px 0;font-size:14px}
 .scope-tools input,.scope-tools button{border-bottom:1px solid var(--line);padding:8px 12px}
-.scope-tools input{max-width:100px;background:#ffffff0b}
+.scope-tools input{max-width:100px;background:#ffffff0b;border:0;border-bottom:1px solid var(--line);border-radius:0}
 .scope-tools button:hover,.scope-tools button[aria-pressed=true]{color:var(--accent)}
 .legend{font-size:13px;margin:16px 0;color:var(--soft)}
 .legend li::before{content:"";display:inline-block;width:10px;height:10px;background:var(--chip);margin-right:6px}
@@ -463,6 +463,7 @@ footer{position:relative;isolation:isolate;padding-top:clamp(80px,8vw,150px);bor
   .work h3{font-size:31px}
   .work.citylabs{grid-template-columns:52% 43%;gap:5%}
   .work.citylabs h3{font-size:43px}
+  .district::before{inset:-6% -5%}
   .frames button{width:15px}
   .beacon a{font-size:12px;gap:5px}
   .beacon figcaption,.film{gap:5px}
@@ -514,7 +515,6 @@ footer{position:relative;isolation:isolate;padding-top:clamp(80px,8vw,150px);bor
   .options button{min-height:44px}
   .links a,.text-link{min-height:44px;font-size:15px}
   .work.citylabs .example{margin-top:8px}
-  .district::before{inset:-6%}
   .row{grid-template-columns:1fr;gap:8px;padding:22px 0 15px}
   .row .links{grid-column:1;grid-row:3;justify-content:flex-start}
   .catalog-end{flex-wrap:wrap;gap:3px}
