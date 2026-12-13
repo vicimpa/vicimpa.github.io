@@ -463,7 +463,7 @@ footer{position:relative;isolation:isolate;padding-top:clamp(80px,8vw,150px);bor
   .work h3{font-size:31px}
   .work.citylabs{grid-template-columns:52% 43%;gap:5%}
   .work.citylabs h3{font-size:43px}
-  .district::before{inset:-6% -5%}
+  .district::before{inset:-6% calc(1px - var(--gutter))}
   .frames button{width:15px}
   .beacon a{font-size:12px;gap:5px}
   .beacon figcaption,.film{gap:5px}
