@@ -64,7 +64,8 @@
     more.hidden = !showAll;
     more.setAttribute("aria-expanded", String(expanded));
     archive.hidden = showAll && !expanded;
-    $(".cards").hidden = !$(".card:not([hidden])");
+    $(".works").classList.toggle("filtered", !showAll);
+    document.dispatchEvent(new Event("portfolio:filter"));
   }
   for (const button of groups) button.addEventListener("click", () => filter(button.dataset.group));
   more.addEventListener("click", () => {
@@ -104,15 +105,6 @@
         image.addEventListener("load", () => layer.classList.add("ready"), { once:true });
         layer.append(image);
         image.src = "/assets/night.webp";
-      }
-      for (const cover of all("[data-dark]")) {
-        const image = new Image();
-        image.className = "after-dark";
-        image.loading = "lazy";
-        image.alt = "";
-        image.src = cover.dataset.dark;
-        cover.append(image);
-        cover.removeAttribute("data-dark");
       }
     }
     root.toggleAttribute("data-night", night);

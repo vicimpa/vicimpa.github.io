@@ -1,7 +1,8 @@
 """Generate the portfolio pages. Run with python3 site/build.py."""
 import json
 from hashlib import sha256
-from icons import icon, sprite
+from icons import icon
+from exhibits import INTRO, LAUNCH, extras, preview, shot
 from languages import Rendering
 from html import escape
 from pathlib import Path
@@ -13,7 +14,7 @@ PROJECTS = json.loads((ROOT / "site/projects.json").read_text())
 EXPERIENCE = json.loads((ROOT / "site/experience.json").read_text())
 FEATURED = 6
 VERSIONS = {name: sha256((ROOT / name).read_bytes()).hexdigest()[:10]
-            for name in ("style.css", "languages.js", "portfolio.js", "scene.js", "workshop.js")}
+            for name in ("style.css", "languages.js", "portfolio.js", "scene.js", "workshop.js", "city.js", "demos.js", "horizon.js")}
 
 TEXT = {
     "ru": {
@@ -22,8 +23,6 @@ TEXT = {
         "description": "13+ лет в разработке. Пишу на TypeScript, создаю движки, 3D-редакторы и мультиплеерные игры. Проекты, опыт, контакты и резюме в PDF.",
         "skip": "К содержимому", "language": "Язык", "menu": "Меню",
         "nav": ["Проекты", "Опыт", "Обо мне", "Контакты"],
-        "stats": ["лет в разработке", "публичных репозиториев", "игрока в OpenBomber", "участников HellCord"],
-        "numbers": ["13+", "180+", "32", "3 700+"],
         "cv": "Скачать CV", "cat": "Погладить кота",
         "night": "Ночной режим", "day": "Закат", "music": "Включить музыку", "mute": "Выключить музыку",
         "filters": ["Все", "Игры", "Графика", "Звук", "Приложения"], "category": "Категории проектов",
@@ -31,7 +30,7 @@ TEXT = {
         "stack": ["Интерфейсы", "Сервер", "Графика", "Медиа", "Инфраструктура"],
         "source": "Код", "demo": "Открыть", "play": "Играть", "download": "Скачать", "join": "Вступить",
         "back": "Все проекты", "next": "Следующий проект", "screen": "Скриншот", "zoom": "Увеличить",
-        "contact": "Давай обсудим проект", "message": "Написать в Telegram", "career": "Хабр Карьера",
+        "contact": "Контакты", "profile":"180+ репозиториев на GitHub", "career": "Хабр Карьера",
         "top": "Наверх", "close": "Закрыть", "empty": "Аудио недоступно в этом браузере."
     },
     "en": {
@@ -40,8 +39,6 @@ TEXT = {
         "description": "13+ years in software. I build game engines, 3D editors and multiplayer games with TypeScript. Projects, work history, contacts and PDF résumé.",
         "skip": "Skip to content", "language": "Language", "menu": "Menu",
         "nav": ["Projects", "Experience", "About me", "Contact"],
-        "stats": ["years in development", "public repositories", "OpenBomber players", "HellCord members"],
-        "numbers": ["13+", "180+", "32", "3,700+"],
         "cv": "Download CV", "cat": "Pet the cat",
         "night": "Night mode", "day": "Sunset", "music": "Play music", "mute": "Mute music",
         "filters": ["All", "Games", "Graphics", "Audio", "Apps"], "category": "Project categories",
@@ -49,7 +46,7 @@ TEXT = {
         "stack": ["Frontend", "Backend", "Graphics", "Media", "Infrastructure"],
         "source": "Code", "demo": "Launch", "play": "Play", "download": "Download", "join": "Join",
         "back": "All projects", "next": "Next project", "screen": "Screenshot", "zoom": "Enlarge",
-        "contact": "Let’s talk", "message": "Message on Telegram", "career": "Habr Career",
+        "contact": "Contact", "profile":"180+ repositories on GitHub", "career": "Habr Career",
         "top": "Back to top", "close": "Close", "empty": "Audio is unavailable in this browser."
     },
 }
@@ -97,6 +94,7 @@ def head(lang, project=None):
     structured = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("<", "\\u003c")
     motion = f'<script defer src="/scene.js?v={VERSIONS["scene.js"]}"></script>' if not project else ""
     terrain = f'<script defer src="/workshop.js?v={VERSIONS["workshop.js"]}"></script>' if project and project["id"]=="kharos" else ""
+    city = f'<script defer src="/city.js?v={VERSIONS["city.js"]}"></script>' if not project or project["id"]=="citylabs" else ""
     return f"""<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0c16">
@@ -125,7 +123,9 @@ def head(lang, project=None):
 <script type="application/ld+json">{structured}</script>
 <script defer src="/languages.js?v={VERSIONS['languages.js']}"></script>
 <script defer src="/portfolio.js?v={VERSIONS['portfolio.js']}"></script>
-{motion}{terrain}"""
+{motion}{terrain}{city}
+<script defer src="/demos.js?v={VERSIONS['demos.js']}"></script>
+<script defer src="/horizon.js?v={VERSIONS['horizon.js']}"></script>"""
 
 
 def header(lang, project):
@@ -155,15 +155,16 @@ def cv(lang):
 def footer(lang):
     t = TEXT[lang]
     return f"""<footer id="contact"><div class="frame">
-  <h2>{t['contact']}<span>.</span></h2>
-  <div class="actions"><a class="btn primary" href="https://t.me/vic_dev">{icon('telegram')} {t['message']}</a>{cv(lang)}</div>
+  <h2 class="sr-only">{t['contact']}</h2>
+  <a class="address" href="https://t.me/vic_dev">{icon('telegram')} @vic_dev</a>
   <div class="social">
     <a href="https://github.com/vicimpa">GitHub {icon('external')}</a>
     <a href="https://career.habr.com/vic_dev">{t['career']} {icon('external')}</a>
     <a href="https://discord.gg/hellcord">HellCord {icon('external')}</a>
+    {cv(lang)}
   </div>
   <div class="end"><span>© 2026 {t['name']}</span><a href="#top">{t['top']} {icon('up')}</a></div>
-</div></footer>"""
+</div><canvas class="horizon" aria-hidden="true" width="1000" height="200"></canvas></footer>"""
 
 
 def scene(lang):
@@ -187,15 +188,6 @@ def controls(lang):
     </div>"""
 
 
-def stats(lang):
-    t = TEXT[lang]
-    links = ["#experience","https://github.com/vicimpa?tab=repositories",route(lang, PROJECTS[2]),route(lang) + "projects/hellcord/"]
-    items = ""
-    for key, link, value, caption in zip(['terminal','box','game','people'],links,t['numbers'],t['stats']):
-        items += f'<a href="{link}">{sprite(key)}<div><strong>{value}</strong><span>{caption}</span></div></a>'
-    return f'<div class="frame stats">{items}</div>'
-
-
 def filters(lang):
     t=TEXT[lang]
     keys=['all','games','graphics','audio','apps']
@@ -203,39 +195,44 @@ def filters(lang):
     return f'<div class="filters" role="group" aria-label="{t["category"]}" hidden>{buttons}</div>'
 
 
-def tags(p):
-    items=''.join(f'<li>{escape(tag)}</li>' for tag in p['tags'])
-    return f'<ul class="tags">{items}</ul>'
-
-
 def actions(lang, p):
     t = TEXT[lang]
     label = 'play' if p['group']=='games' else 'join' if p['id']=='hellcord' else 'demo'
     url = p.get("demo") or p.get("download")
-    if p.get("download"):
-        label = 'download'
-    launch = f'<a class="launch" href="{url}">{t[label]} {icon("external")}</a>' if url else ""
-    return f"""<div class="links">{launch}<a href="{p['repository']}">{icon('github')} {t['source']}</a></div>"""
+    caption = LAUNCH[p['id']][lang=='en'] if p['id'] in LAUNCH else t[label]
+    launch = f'<a class="launch" href="{url}">{caption} {icon("external")}</a>' if url else ""
+    return f"""<div class="links">{launch}<a class="source" href="{p['repository']}">{icon('github')} {t['source']}</a></div>"""
 
 
-def cards(lang):
+def viewer(lang):
     t = TEXT[lang]
-    result = []
-    for i, p in enumerate(PROJECTS):
-        name = escape(p["name"])
-        title = f'<h3><a href="{route(lang,p)}">{name}{icon("arrow")}</a></h3>'
-        if i < FEATURED:
-            night = f' data-dark="/assets/{p["extra"]}"' if p["id"] in {"kharos", "openbomber"} else ""
-            result.append(f"""<article class="card" data-type="{p['group']}">
-  <div class="cover"{night}><img loading="lazy" decoding="async" width="{p['image_width']}" height="{p['image_height']}" src="/assets/{p['image']}" alt=""></div>
-  <div class="card-text">{title}<p>{escape(p[lang]['description'])}</p>{tags(p)}{actions(lang,p)}</div>
-</article>""")
-        else:
-            result.append(f"""<article class="row" data-type="{p['group']}">{title}<p>{escape(p[lang]['title'])}</p>{actions(lang,p)}</article>""")
-    extras = ''.join(result[FEATURED:])
-    return f"""<div class="cards">{''.join(result[:FEATURED])}</div>
-<div class="archive" id="archive">{extras}</div>
-<button class="more" aria-controls="archive" aria-expanded="false" hidden>{icon('plus')}<span>{t['more']}</span><span>{t['less']}</span></button>"""
+    return f"""<dialog aria-label="{t['screen']}"><form method="dialog"><button class="glass" aria-label="{t['close']}">{icon('close')}</button></form><img alt=""></dialog>"""
+
+
+def projects(lang):
+    t = TEXT[lang]
+    works = {p["id"]:p for p in PROJECTS}
+    home_order = ("kharos","pixprite","w-nodes","citylabs","openbomber","yummywatch")
+    assert set(home_order) == {p["id"] for p in PROJECTS[:FEATURED]}
+    spreads = []
+    for key in home_order:
+        p = works[key]
+        title = f'<h3><a href="{route(lang,p)}">{escape(p["name"])} {icon("arrow")}</a></h3>'
+        lead = escape(INTRO[key][lang=='en'])
+        copy = f'<div class="copy">{title}<p>{lead}</p>{actions(lang,p)}</div>'
+        live = f'<div class="example">{preview(lang,key)}</div>'
+        content = live+copy if key in ("pixprite","citylabs","yummywatch") else copy+live
+        spreads.append(f'<article class="work {key}" data-type="{p["group"]}">{content}</article>')
+    archive = []
+    for p in PROJECTS[FEATURED:]:
+        title = f'<h3><a href="{route(lang,p)}">{escape(p["name"])} {icon("arrow")}</a></h3>'
+        archive.append(f'<article class="row" data-type="{p["group"]}">{title}<p>{escape(p[lang]["title"])}</p>{actions(lang,p)}</article>')
+    return f"""<div class="works">{''.join(spreads)}</div>
+<div class="archive" id="archive">{''.join(archive)}</div>
+<div class="catalog-end">
+  <button class="more" aria-controls="archive" aria-expanded="false" hidden>{icon('plus')}<span>{t['more']}</span><span>{t['less']}</span></button>
+  <a href="https://github.com/vicimpa?tab=repositories">{t['profile']} {icon('external')}</a>
+</div>{viewer(lang)}"""
 
 
 def experience(lang):
@@ -260,8 +257,8 @@ def stack(lang):
 
 def home(lang):
     html=(ROOT / "site" / f"home.{lang}.html").read_text()
-    values=dict(SCENE=scene(lang),CONTROLS=controls(lang),STATS=stats(lang),DOWN=icon("down"),
-                EXTERNAL=icon("external"),CV=cv(lang),FILTER=filters(lang),PROJECTS=cards(lang),
+    values=dict(SCENE=scene(lang),CONTROLS=controls(lang),DOWN=icon("down"),
+                EXTERNAL=icon("external"),CV=cv(lang),FILTER=filters(lang),PROJECTS=projects(lang),
                 EXPERIENCE=experience(lang),STACK=stack(lang))
     for k,v in values.items():
         html=html.replace(f'@@{k}@@',v)
@@ -271,30 +268,40 @@ def home(lang):
 
 def project_page(lang,p):
     t = TEXT[lang]
-    data=p[lang]
-    next_p=PROJECTS[(PROJECTS.index(p)+1)%len(PROJECTS)]
-    details="".join(f"<p>{escape(s)}</p>" for s in data["details"])
-    art = ROOT / "site/art" / (p["id"]+".html")
+    key = p["id"]
+    data = p[lang]
+    next_p = PROJECTS[(PROJECTS.index(p)+1)%len(PROJECTS)]
+    details = "".join(f"<p>{escape(s)}</p>" for s in data["details"])
+    tags = ' · '.join(escape(tag) for tag in p["tags"])
     media = extra = ""
-    if p.get("image"):
-        media = f"""<a class="shot" href="/assets/{p['image']}" aria-label="{t['zoom']} · {p['name']}"><img src="/assets/{p['image']}" width="{p['image_width']}" height="{p['image_height']}" alt="{t['screen']} · {p['name']}">{icon('expand')}</a>"""
-        if p.get('extra'):
-            media += f"""<a class="shot" href="/assets/{p['extra']}"><img loading="lazy" src="/assets/{p['extra']}" width="1152" height="{p['image_height']}" alt="{t['screen']} · {p['name']} 2">{icon('expand')}</a>"""
-    elif art.exists():
-        media=art.read_text()
-    if p['id']=='kharos':
-        extra=(ROOT / "site" / f"terrain.{lang}.html").read_text()
-    return f"""<article class="frame case">
+    if key in INTRO:
+        media = preview(lang, key)
+    elif p.get("image"):
+        media = shot(p["image"],p["name"],p["image_width"],p["image_height"])
+    else:
+        media = extras(lang,key)
+    if key=="kharos":
+        extra = (ROOT / "site" / f"terrain.{lang}.html").read_text()
+    if key in {"pixprite", "w-nodes", "citylabs", "yummywatch"}:
+        images = {
+          "pixprite":[("pixprite.png",1440,960),("pixprite-graph.webp",1152,768)],
+          "w-nodes":[("wnodes.jpg",1373,792),("work/nodes.jpg",1373,792)],
+          "citylabs":[("citylabs.webp",1152,800)],
+          "yummywatch":[("work/episodes.webp",1440,900)]
+        }[key]
+        extra = '<div class="stills">'+''.join(shot(path,f"{t['screen']} · {p['name']} {i+1}",w,h) for i,(path,w,h) in enumerate(images))+'</div>'
+        if key=="w-nodes":
+            extra+='<div class="patches">'+''.join(f'<a href="https://vicimpa.github.io/w-nodes/#{name}">{name}.wnodes {icon("external")}</a>' for name in ['piano','bells','car'])+'</div>'
+    return f"""<article class="frame case {key}">
 <a class="text-link" href="{route(lang)}#work">{icon('back')} {t['back']}</a>
-<h1>{escape(p['name'])}<span>.</span></h1>
 <div class="case-body">
-  <div><h2>{escape(data['title'])}</h2>{tags(p)}{actions(lang,p)}
-  <p>{escape(data['description'])}</p>{details}</div>
+  <div class="case-text"><h1>{escape(p['name'])}</h1>
+  <p class="summary">{escape(data['description'])}</p>{actions(lang,p)}
+  <div class="notes">{details}<small>{tags}</small></div></div>
   <div class="media">{media}</div>
 </div>{extra}
 <div class="next"><span>{t['next']}</span><a href="{route(lang,next_p)}">{next_p['name']} {icon('arrow')}</a></div>
-</article>
-<dialog aria-label="{t['screen']}"><form method="dialog"><button class="glass" aria-label="{t['close']}">{icon('close')}</button></form><img alt=""></dialog>"""
+</article>{viewer(lang)}"""
 
 
 def render(lang, project):

@@ -66,4 +66,17 @@ assert urls=={ORIGIN+path for path in expected}
 for lang in ("ru","en"):
     data=(ROOT/"assets"/f"Roman-Alenichev-{lang}.pdf").read_bytes()
     assert data.startswith(b"%PDF-") and data.rstrip().endswith(b"%%EOF")
+# The gallery and the animation reader use these exact source dimensions.
+examples=ROOT/"assets/work"
+beacon=json.loads((examples/"beacon.pixprite").read_text())
+assert (beacon["width"],beacon["height"],len(beacon["frames"]),len(beacon["layers"]))==(128,96,8,5)
+assert all(f["duration"]>0 for f in beacon["frames"])
+assert len(json.loads((examples/"vespera.json").read_text())["blocks"])==58
+for prefix in ("/","/en/"):
+    home=(ROOT/prefix[1:]/"index.html").read_text()
+    assert home.count('class="work ')==6
+    assert home.count('data-type=')==len(PROJECTS)
+    assert all(f'class="{name}"' in home for name in ("beacon","district","instrument","devices"))
+    assert home.count('class="gallery"')==2
+    assert all('href="'+prefix+'projects/'+p["id"]+'/"' in home for p in PROJECTS)
 print(f"Verified {len(pages)} pages, {len(local_links)} local references, CSS assets, PDFs and sitemap")
