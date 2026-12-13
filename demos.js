@@ -93,10 +93,11 @@
 
   example(".district","/assets/work/vespera.json",(figure,tile)=>{
     const canvas=figure.querySelector("canvas"), ctx=canvas.getContext("2d");
-    let angle=-35, start, frame;
+    let angle=35, start, frame;
     function draw() {
       frame=0;
-      drawVespera(ctx,tile,angle*Math.PI/180,night());
+      // Positive input moves the near edge right. The projection turns it left.
+      drawVespera(ctx,tile,-angle*Math.PI/180,night());
       canvas.setAttribute("aria-valuenow", (Math.round(angle)%360+360)%360);
     }
     function rotate(to) {

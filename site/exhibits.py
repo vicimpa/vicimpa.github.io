@@ -10,8 +10,8 @@ INTRO = {
         'Мне нужен был редактор, в котором можно и нарисовать персонажа, и настроить ему скелет. А это маяк из примеров Pixprite. В нём пять слоёв и восемь кадров.',
         'I wanted to draw and rig a character in the same editor. This lighthouse comes from the Pixprite examples. Five layers, eight frames.'),
     'w-nodes': (
-        'Раньше я работал звукорежиссёром. Теперь пишу свой синтезатор. В нём можно собрать инструмент из генераторов и фильтров, а здесь — послушать, как меняется форма волны.',
-        'I used to work as a sound engineer. Now I build a synth where you can wire oscillators and filters together. Try a few notes here and listen to how the waveform changes the sound.'),
+        'Раньше я работал звукорежиссёром. Теперь собираю синтезаторы из генераторов и фильтров в своём редакторе. Сыграй одну ноту на клавишах и сравни, как она звучит на синусе и на пиле.',
+        'I used to work as a sound engineer. Now I build synths by wiring oscillators and filters together in my own editor. Play the same key with a sine wave and a sawtooth and listen to the difference.'),
     'openbomber': (
         'Я написал движок и сетевой протокол для аркады на 32 игрока. В каждом раунде меняются карта и погода. На снегу даже остаются следы.',
         'I wrote the engine and network protocol for a 32-player arcade game. Each round brings a different map and weather. You even leave footprints in the snow.'),
@@ -81,9 +81,9 @@ def synth(lang):
     return f"""<figure class="synth">
   <a class="wiring" href="https://vicimpa.github.io/w-nodes/#piano"><img loading="lazy" src="/assets/work/nodes.jpg" width="1373" height="792" alt="WebAudio Nodes"></a>
   <div class="instrument" hidden>
-    <div class="options" role="group" aria-label="{"Waveform" if en else "Форма волны"}">{choices}</div>
     <canvas width="560" height="112" aria-hidden="true"></canvas>
     <div class="keyboard" role="group" aria-label="{"Play notes from C4 to C5" if en else "Сыграть ноты от до первой октавы до до второй"}">{''.join(keys)}</div>
+    <div class="options" role="group" aria-label="{"Waveform" if en else "Форма волны"}">{choices}</div>
     <small role="status" hidden>{"Audio unavailable" if en else "Звук недоступен"}</small>
   </div>
 </figure>"""

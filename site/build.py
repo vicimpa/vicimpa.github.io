@@ -217,12 +217,14 @@ def projects(lang):
     spreads = []
     for key in home_order:
         p = works[key]
-        title = f'<h3><a href="{route(lang,p)}">{escape(p["name"])} {icon("arrow")}</a></h3>'
-        lead = escape(INTRO[key][lang=='en'])
-        copy = f'<div class="copy">{title}<p>{lead}</p>{actions(lang,p)}</div>'
+        title = f'<h3 id="title-{key}"><a href="{route(lang,p)}">{escape(p["name"])} {icon("arrow")}</a></h3>'
+        description = f'<p>{escape(INTRO[key][lang=="en"])}</p>{actions(lang,p)}'
         live = f'<div class="example">{preview(lang,key)}</div>'
-        content = live+copy if key in ("pixprite","citylabs","yummywatch") else copy+live
-        spreads.append(f'<article class="work {key}" data-type="{p["group"]}">{content}</article>')
+        if key in ("pixprite", "w-nodes", "citylabs"):
+            content = f'{title}{live}<div class="copy">{description}</div>'
+        else:
+            content = f'<div class="copy">{title}{description}</div>{live}'
+        spreads.append(f'<article class="work {key}" data-type="{p["group"]}" aria-labelledby="title-{key}">{content}</article>')
     archive = []
     for p in PROJECTS[FEATURED:]:
         title = f'<h3><a href="{route(lang,p)}">{escape(p["name"])} {icon("arrow")}</a></h3>'
